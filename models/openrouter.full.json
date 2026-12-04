@@ -2,8 +2,8 @@
   "source": "openrouter",
   "variant": "full",
   "models": [
-    "anthropic/claude-fable-5.2",
     "anthropic/claude-opus-5.5",
+    "anthropic/claude-fable-5.2",
     "anthropic/claude-sonnet-5.5",
     "anthropic/claude-haiku-5.5",
     "openai/gpt-6.2-astra",
@@ -23,5 +23,6 @@
     "minimax/minimax-m4",
     "mistralai/mistral-large-4-0",
     "meta/muse-spark-1.3"
-  ]
+  ],
+  "baseline_model": "anthropic/claude-opus-5.5"
 }

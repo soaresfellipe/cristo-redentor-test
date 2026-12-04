@@ -10,14 +10,16 @@ def build_parser():
     parser = argparse.ArgumentParser(
         prog="cristo-redentor",
         description=(
-            "Comparativo 'Cristo Redentor': envia um prompt fixo em "
-            "pt-BR para modelos da OpenRouter e da Command Code, salva cada tentativa "
-            "e gera um MP4 paisagem 1920x1080 com zoom lento sobre cada resultado."
+            "Comparativo 'Cristo Redentor': envia um prompt fixo em pt-BR "
+            "(opcionalmente com uma imagem de referencia) para modelos da "
+            "Command Code e/ou da OpenRouter, salva cada tentativa e gera um "
+            "MP4 paisagem 1920x1080 com zoom lento, lado a lado por padrao."
         ),
     )
     parser.add_argument(
-        "--source", choices=("both", "openrouter", "commandcode"), default="both",
-        help="fonte(s) a executar (padrao: both)",
+        "--source", choices=("both", "openrouter", "commandcode"),
+        default="commandcode",
+        help="fonte(s) a executar (padrao: commandcode)",
     )
     parser.add_argument(
         "--models", choices=("short", "full"), default="short",
@@ -46,6 +48,21 @@ def build_parser():
         ),
     )
     parser.add_argument(
+        "--reference", default=None,
+        help=(
+            "caminho opcional de uma imagem de referencia (jpg/png/webp/gif) "
+            "enviada junto do prompt; registra caminho e sha256 no metadata"
+        ),
+    )
+    parser.add_argument(
+        "--video-layout", choices=("side-by-side", "single"),
+        default="side-by-side",
+        help=(
+            "layout do video: dois paineis lado a lado (padrao) ou um "
+            "resultado por tela (single, comportamento anterior)"
+        ),
+    )
+    parser.add_argument(
         "--prompt-file", default=None,
         help="caminho alternativo para o arquivo do prompt",
     )
@@ -69,6 +86,8 @@ def main(argv=None):
             commandcode_prior_spend=args.commandcode_prior_spend,
             prompt_path=args.prompt_file,
             models_dir=args.models_dir,
+            reference_path=args.reference,
+            video_layout=args.video_layout,
         )
     except (ValueError, FileNotFoundError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)

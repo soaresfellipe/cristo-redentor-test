@@ -73,6 +73,60 @@ def http_json(method, url, headers, payload=None, timeout=180, secrets=()):
             raise ProviderError(f"erro de rede ao chamar {url}: {exc.reason}") from exc
 
 
+def anthropic_image_content(prompt, reference):
+    """Conteudo no formato Anthropic Messages: bloco de imagem base64 + texto
+    quando ha referencia; string simples quando nao ha (comportamento atual)."""
+    if reference is None:
+        return prompt
+    return [
+        {
+            "type": "image",
+            "source": {
+                "type": "base64",
+                "media_type": reference["media_type"],
+                "data": reference["data_b64"],
+            },
+        },
+        {"type": "text", "text": prompt},
+    ]
+
+
+def openai_image_content(prompt, reference):
+    """Conteudo no formato OpenAI: blocos text + image_url (data URI) quando ha
+    referencia; string simples quando nao ha."""
+    if reference is None:
+        return prompt
+    return [
+        {"type": "text", "text": prompt},
+        {
+            "type": "image_url",
+            "image_url": {
+                "url": f"data:{reference['media_type']};base64,{reference['data_b64']}"
+            },
+        },
+    ]
+
+
+def _model_supports_images(info):
+    """Detecta suporte a entrada de imagem nos metadados do catalogo."""
+    if not isinstance(info, dict):
+        return False
+    arch = info.get("architecture") or {}
+    modalities = (
+        info.get("input_modalities")
+        or arch.get("input_modalities")
+        or arch.get("input_modality")
+        or info.get("supports_image_input")
+    )
+    if isinstance(modalities, bool):
+        return modalities
+    if isinstance(modalities, str):
+        modalities = [modalities]
+    if not isinstance(modalities, (list, tuple)):
+        return False
+    return any(str(m).lower() == "image" for m in modalities)
+
+
 def _content_to_text(content):
     if content is None:
         return ""
@@ -129,6 +183,10 @@ class OpenRouterProvider:
             self.refresh_catalog()
         return self._catalog or {}
 
+    def supports_image(self, model_id):
+        """True quando o catalogo indica entrada de imagem para o modelo."""
+        return _model_supports_images(self.catalog().get(model_id))
+
     def estimate_cost(self, model_id, input_tokens, output_tokens):
         entry = self.catalog().get(model_id) or {}
         pricing = entry.get("pricing") or {}
@@ -139,11 +197,14 @@ class OpenRouterProvider:
             return None
         return input_tokens * prompt_rate + output_tokens * completion_rate
 
-    def chat(self, model_id, prompt, endpoint=None, round_no=1):
+    def chat(self, model_id, prompt, endpoint=None, round_no=1, reference=None):
         self.require_key()
+        # Formato OpenAI: so envia a imagem quando o provedor suporta.
+        send_image = reference is not None and self.supports_image(model_id)
+        content = openai_image_content(prompt, reference) if send_image else prompt
         payload = {
             "model": model_id,
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": [{"role": "user", "content": content}],
             "max_tokens": MAX_TOKENS,
             "usage": {"include": True},
         }
@@ -169,6 +230,7 @@ class OpenRouterProvider:
             "cost_origin": "api" if cost_usd is not None else None,
             "endpoint": "/chat/completions",
             "finish_reason": choice.get("finish_reason"),
+            "reference_sent": send_image,
             "raw": data,
         }
 
@@ -189,6 +251,7 @@ class CommandCodeProvider:
         self.api_key = api_key if api_key is not None else os.environ.get("COMMANDCODE_API_KEY")
         self.base_url = base_url.rstrip("/")
         self._endpoints = dict(catalog_endpoints or {})
+        self._image_support = {}
 
     def require_key(self):
         if not self.api_key:
@@ -218,7 +281,16 @@ class CommandCodeProvider:
             endpoints = model.get("supported_endpoints") or []
             if endpoints:
                 self._endpoints[model["id"]] = endpoints
+            self._image_support[model["id"]] = _model_supports_images(model)
         return True
+
+    def supports_image(self, model_id):
+        """True quando o catalogo indica entrada de imagem para o modelo.
+
+        Sem informacao no catalogo, o padrao conservador e nao enviar imagem
+        (o modelo recebe so o texto, como antes).
+        """
+        return bool(self._image_support.get(model_id, False))
 
     def resolve_endpoint(self, model_id, hint=None):
         endpoints = self._endpoints.get(model_id)
@@ -231,24 +303,27 @@ class CommandCodeProvider:
         # Heuristica local quando o catalogo nao esta disponivel.
         return "/messages" if model_id.lower().startswith("claude") else "/chat/completions"
 
-    def chat(self, model_id, prompt, endpoint=None, round_no=1):
+    def chat(self, model_id, prompt, endpoint=None, round_no=1, reference=None):
         self.require_key()
         chosen = self.resolve_endpoint(model_id, endpoint)
         try:
-            return self._chat_on(model_id, prompt, chosen)
+            return self._chat_on(model_id, prompt, chosen, reference=reference)
         except ProviderError as exc:
             # Fallback defensivo: 400 pedindo o formato Anthropic Messages.
             if chosen == "/chat/completions" and "/messages" in str(exc):
-                return self._chat_on(model_id, prompt, "/messages")
+                return self._chat_on(model_id, prompt, "/messages", reference=reference)
             raise
 
-    def _chat_on(self, model_id, prompt, endpoint):
+    def _chat_on(self, model_id, prompt, endpoint, reference=None):
         url = f"{self.base_url}{endpoint}"
         if endpoint == "/messages":
+            # Formato Anthropic Messages: a imagem vai como bloco base64.
+            content = anthropic_image_content(prompt, reference)
+            reference_sent = reference is not None
             payload = {
                 "model": model_id,
                 "max_tokens": MAX_TOKENS,
-                "messages": [{"role": "user", "content": prompt}],
+                "messages": [{"role": "user", "content": content}],
             }
             data, _ = http_json(
                 "POST", url, self._headers(anthropic=True), payload=payload,
@@ -260,9 +335,13 @@ class CommandCodeProvider:
             output_tokens = int(usage.get("output_tokens") or 0)
             finish_reason = data.get("stop_reason")
         else:
+            # Formato OpenAI: so envia a imagem quando o catalogo suporta.
+            send_image = reference is not None and self.supports_image(model_id)
+            content = openai_image_content(prompt, reference) if send_image else prompt
+            reference_sent = send_image
             payload = {
                 "model": model_id,
-                "messages": [{"role": "user", "content": prompt}],
+                "messages": [{"role": "user", "content": content}],
                 "max_tokens": MAX_TOKENS,
             }
             data, _ = http_json(
@@ -289,6 +368,7 @@ class CommandCodeProvider:
             "cost_origin": None,
             "endpoint": endpoint,
             "finish_reason": finish_reason,
+            "reference_sent": reference_sent,
             "raw": data,
         }
 
@@ -334,7 +414,7 @@ class DryRunProvider:
     def estimate_cost(self, model_id, input_tokens, output_tokens):
         return 0.0
 
-    def chat(self, model_id, prompt, endpoint=None, round_no=1):
+    def chat(self, model_id, prompt, endpoint=None, round_no=1, reference=None):
         svg = dry_run_svg(self.name, model_id, round_no)
         raw_text = (
             f"Aqui esta o SVG gerado (dry-run, variacao {round_no}):\n"
@@ -349,5 +429,6 @@ class DryRunProvider:
             "cost_origin": "dry-run",
             "endpoint": endpoint or "/dry-run",
             "finish_reason": "stop",
+            "reference_sent": reference is not None,
             "raw": {"dry_run": True, "content": raw_text},
         }

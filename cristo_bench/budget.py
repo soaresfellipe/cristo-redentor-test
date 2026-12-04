@@ -40,12 +40,18 @@ class CommandCodeBudget:
             return FALLBACK_RATE_PER_1M
         return (float(entry["input_per_1m"]), float(entry["output_per_1m"]))
 
-    def estimate_tokens(self, prompt_chars, max_tokens):
-        # ~4 caracteres por token de entrada, com folga fixa.
-        return (max(1, int(prompt_chars / 4)) + 16, max(1, int(max_tokens)))
+    def estimate_tokens(self, prompt_chars, max_tokens, extra_input_tokens=0):
+        # ~4 caracteres por token de entrada, com folga fixa e, quando ha
+        # imagem de referencia, uma margem conservadora extra.
+        return (
+            max(1, int(prompt_chars / 4)) + 16 + max(0, int(extra_input_tokens)),
+            max(1, int(max_tokens)),
+        )
 
-    def estimate_usd(self, model_id, prompt_chars, max_tokens):
-        in_tokens, out_tokens = self.estimate_tokens(prompt_chars, max_tokens)
+    def estimate_usd(self, model_id, prompt_chars, max_tokens, extra_input_tokens=0):
+        in_tokens, out_tokens = self.estimate_tokens(
+            prompt_chars, max_tokens, extra_input_tokens
+        )
         rate_in, rate_out = self.rate(model_id)
         return (in_tokens * rate_in + out_tokens * rate_out) / 1_000_000
 
@@ -56,7 +62,8 @@ class CommandCodeBudget:
             + max(0, int(output_tokens or 0)) * rate_out
         ) / 1_000_000
 
-    def check_before_call(self, model_id, prompt_chars, max_tokens):
+    def check_before_call(self, model_id, prompt_chars, max_tokens,
+                          extra_input_tokens=0):
         """Aborta se o acumulado ja esta perto do teto ou se a projecao o estoura."""
         if self.spent_usd >= self.soft_limit_usd:
             raise BudgetExceededError(
@@ -65,7 +72,9 @@ class CommandCodeBudget:
                 f"US$ {self.max_usd:.2f}). Corrida abortada antes da chamada a "
                 f"'{model_id}'."
             )
-        estimate = self.estimate_usd(model_id, prompt_chars, max_tokens)
+        estimate = self.estimate_usd(
+            model_id, prompt_chars, max_tokens, extra_input_tokens
+        )
         if self.spent_usd + estimate > self.max_usd:
             raise BudgetExceededError(
                 f"projecao de custo estoura o teto da Command Code: US$ "

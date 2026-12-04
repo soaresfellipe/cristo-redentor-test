@@ -235,6 +235,110 @@ class TestCommandCode(unittest.TestCase):
         self.assertNotIn("sk-cc-secret-123", str(ctx.exception))
 
 
+REFERENCE = {
+    "path": "/tmp/referencia.jpg",
+    "resolved_path": "/tmp/referencia.jpg",
+    "sha256": "abc123",
+    "media_type": "image/jpeg",
+    "data_b64": "aGVsbG8=",
+    "size_bytes": 5,
+}
+
+
+class TestReferenceImage(unittest.TestCase):
+    """Envio da imagem de referencia (opcional) em cada formato de API."""
+
+    def test_anthropic_messages_sends_base64_image_block(self):
+        with mock.patch.object(
+            providers, "_urlopen", return_value=FakeResponse(ANTHROPIC_OK)
+        ) as fake:
+            provider = CommandCodeProvider(
+                api_key="cc-key",
+                catalog_endpoints={"claude-sonnet-5-5": ["/messages"]},
+            )
+            out = provider.chat(
+                "claude-sonnet-5-5", "prompt fixo", endpoint="/messages",
+                reference=REFERENCE,
+            )
+        payload = json.loads(fake.call_args[0][0].data)
+        content = payload["messages"][0]["content"]
+        self.assertIsInstance(content, list)
+        self.assertEqual(content[0]["type"], "image")
+        self.assertEqual(
+            content[0]["source"],
+            {"type": "base64", "media_type": "image/jpeg", "data": "aGVsbG8="},
+        )
+        self.assertEqual(content[1], {"type": "text", "text": "prompt fixo"})
+        self.assertTrue(out["reference_sent"])
+
+    def test_anthropic_messages_without_reference_keeps_plain_string(self):
+        with mock.patch.object(
+            providers, "_urlopen", return_value=FakeResponse(ANTHROPIC_OK)
+        ) as fake:
+            provider = CommandCodeProvider(
+                api_key="cc-key",
+                catalog_endpoints={"claude-sonnet-5-5": ["/messages"]},
+            )
+            out = provider.chat("claude-sonnet-5-5", "prompt fixo", endpoint="/messages")
+        payload = json.loads(fake.call_args[0][0].data)
+        self.assertEqual(payload["messages"][0]["content"], "prompt fixo")
+        self.assertFalse(out["reference_sent"])
+
+    def test_openrouter_sends_image_url_when_catalog_supports(self):
+        with mock.patch.object(
+            providers, "_urlopen", return_value=FakeResponse(OPENROUTER_OK)
+        ) as fake:
+            provider = OpenRouterProvider(api_key="sk-or-test")
+            provider._catalog = {
+                "m": {"architecture": {"input_modalities": ["text", "image"]}}
+            }
+            out = provider.chat("m", "prompt fixo", reference=REFERENCE)
+        payload = json.loads(fake.call_args[0][0].data)
+        content = payload["messages"][0]["content"]
+        self.assertIsInstance(content, list)
+        self.assertEqual(content[0], {"type": "text", "text": "prompt fixo"})
+        self.assertEqual(
+            content[1]["image_url"]["url"], "data:image/jpeg;base64,aGVsbG8="
+        )
+        self.assertTrue(out["reference_sent"])
+
+    def test_openrouter_skips_image_without_catalog_support(self):
+        with mock.patch.object(
+            providers, "_urlopen", return_value=FakeResponse(OPENROUTER_OK)
+        ) as fake:
+            provider = OpenRouterProvider(api_key="sk-or-test")
+            provider._catalog = {"m": {}}
+            out = provider.chat("m", "prompt fixo", reference=REFERENCE)
+        payload = json.loads(fake.call_args[0][0].data)
+        self.assertEqual(payload["messages"][0]["content"], "prompt fixo")
+        self.assertFalse(out["reference_sent"])
+
+    def test_commandcode_chat_completions_sends_image_only_when_supported(self):
+        with mock.patch.object(
+            providers, "_urlopen", return_value=FakeResponse(OPENROUTER_OK)
+        ) as fake:
+            provider = CommandCodeProvider(
+                api_key="cc-key", catalog_endpoints={"gpt-x": ["/chat/completions"]}
+            )
+            out = provider.chat("gpt-x", "prompt fixo", reference=REFERENCE)
+        payload = json.loads(fake.call_args[0][0].data)
+        # Sem informacao de suporte no catalogo: nao envia (conservador).
+        self.assertEqual(payload["messages"][0]["content"], "prompt fixo")
+        self.assertFalse(out["reference_sent"])
+
+        with mock.patch.object(
+            providers, "_urlopen", return_value=FakeResponse(OPENROUTER_OK)
+        ) as fake:
+            provider._image_support["gpt-x"] = True
+            out = provider.chat("gpt-x", "prompt fixo", reference=REFERENCE)
+        payload = json.loads(fake.call_args[0][0].data)
+        content = payload["messages"][0]["content"]
+        self.assertEqual(
+            content[1]["image_url"]["url"], "data:image/jpeg;base64,aGVsbG8="
+        )
+        self.assertTrue(out["reference_sent"])
+
+
 class TestDryRunProvider(unittest.TestCase):
     def test_dry_run_returns_sanitizable_svg_without_network(self):
         with mock.patch.object(
@@ -246,6 +350,14 @@ class TestDryRunProvider(unittest.TestCase):
         self.assertIn("<svg", svg)
         self.assertEqual(out["cost_usd"], 0.0)
         self.assertEqual(out["cost_origin"], "dry-run")
+        self.assertFalse(out["reference_sent"])
+
+        with mock.patch.object(
+            providers, "_urlopen", side_effect=AssertionError("dry-run nao pode chamar rede")
+        ):
+            out = provider.chat("claude-sonnet-5-5", "prompt fixo", round_no=2,
+                                reference=REFERENCE)
+        self.assertTrue(out["reference_sent"])
 
     def test_dry_run_varies_by_round(self):
         provider = DryRunProvider("openrouter", "OpenRouter")

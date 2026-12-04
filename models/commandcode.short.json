@@ -1,8 +1,8 @@
 {
   "source": "commandcode",
   "variant": "short",
+  "baseline_model": "claude-opus-5-5",
   "models": [
-    { "id": "claude-sonnet-5-5", "endpoint": "/messages" },
-    { "id": "gpt-6.2-sol", "endpoint": "/chat/completions" }
+    { "id": "claude-opus-5-5", "endpoint": "/messages", "role": "baseline" }
   ]
 }

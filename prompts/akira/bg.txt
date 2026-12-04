@@ -1,0 +1,3 @@
+Gere um SVG estático, com viewBox "0 0 1600 900", apenas do cenário: uma avenida noturna de cidade grande vista com câmera baixa, quase rente ao asfalto, em perspectiva, olhando adiante até os prédios iluminados ao fundo. Asfalto escuro azulado ocupando os dois terços inferiores do quadro, com faixas da pista em perspectiva, muros baixos dos dois lados, calçada, postes de luz, prédios altos com janelas acesas e brilho difuso ao fundo, neblina leve e um halo de luz fria. Estilo anime dos anos 90, cel-shaded, traço escuro fino, cores chapadas com poucas sombras.
+
+Não desenhe veículo, pessoa, animal, fumaça, rastro ou texto. Nada de retângulos claros sobre o asfalto; o asfalto deve ser liso, com no máximo faixas pintadas finas. Responda apenas com o código SVG.

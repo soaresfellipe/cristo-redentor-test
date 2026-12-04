@@ -1,0 +1,7 @@
+Gere um SVG estático, com viewBox "0 0 1000 700" e fundo transparente, de um pelicano branco andando de bicicleta, visto de perfil e um pouco de frente, indo para a esquerda. Estilo anime dos anos 90, cel-shaded, com traço escuro fino, desenho limpo e legível.
+
+Pelicano: corpo branco com sombras cinza-azuladas e contorno escuro, pescoço curto e grosso, cabeça arredondada, olho preto com brilho, bico longo e laranja com o papo (a bolsa) bem marcado embaixo, topete discreto, asas recolhidas nas laterais, duas patas laranja com pés apoiados nos pedais, uma asa segurando o guidão.
+
+Bicicleta: bicicleta comum branca ou cinza-claro, de estrada, com quadro fino de triângulo duplo, garfo, guidão curvo, selim, corrente e coroa, duas rodas redondas com pneus escuros e raios finos bem visíveis.
+
+Sem cenário, sem chão, sem sombra no chão, sem fumaça, sem texto, sem moldura. O desenho ocupa quase todo o viewBox, com o pelicano e a bicicleta inteiros dentro do quadro. Responda apenas com o código SVG.

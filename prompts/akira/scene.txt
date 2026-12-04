@@ -1,0 +1,12 @@
+Gere um SVG estático, com viewBox "0 0 1600 900", de um pelicano branco andando de bicicleta e derrapando de lado, como no slide de Akira, com o mesmo enquadramento e a mesma posição da imagem de referência: câmera baixa, quase rente ao asfalto, olhando adiante por uma avenida que se afasta até a cidade iluminada ao fundo.
+
+Cena: a bicicleta atravessada na diagonal no centro do quadro, quase deitada (inclinada uns 45 graus), roda dianteira à esquerda e traseira à direita, o pelicano inclinado junto, com as asas recolhidas e as duas patas nos pedais, segurando o guidão. Nada de moto, nada de roupa vermelha, nada de capa.
+
+Pelicano: branco, plumagem branca com sombra cinza-azulada, bico longo laranja com papo grande, olho preto visível, pescoço curto e grosso. Bicicleta: bicicleta comum branca ou cinza-claro, quadro fino, guidão curvo, selim, corrente e duas rodas com raios finos bem visíveis.
+
+Organize o desenho em exatamente três grupos, com estes ids:
+- <g id="fundo"> apenas o cenário: céu, cidade ao fundo, muros, asfalto, faixas da pista. Deve cobrir o quadro inteiro.
+- <g id="sujeito"> apenas o pelicano e a bicicleta, sem fumaça, sem rastro e sem nada do cenário. Este grupo tem um único transform="translate(x y) rotate(a)", nesse mesmo grupo, e ocupa entre 20% e 45% da largura do quadro.
+- <g id="efeitos"> o resto: rastro branco de derrapagem no asfalto, nuvens de fumaça da derrapagem, detritos e pedras, linha de energia verde neon rasgando a pista e o brilho do farol.
+
+Não use <animate>, <animateTransform>, <style> nem CSS. Responda apenas com o código SVG.

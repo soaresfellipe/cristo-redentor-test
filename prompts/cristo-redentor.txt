@@ -1,1 +1,1 @@
-Gere um SVG da estátua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado.
+Use a imagem de referência em anexo como base de composição. Gere um SVG da estátua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado, com o Cristo em primeiro plano sobre o morro e o céu ao fundo. Ilustração vetorial, formas simples, sem texto. Responda apenas com o código SVG, em um único bloco, com viewBox 0 0 800 800.

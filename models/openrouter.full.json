@@ -1,0 +1,27 @@
+{
+  "source": "openrouter",
+  "variant": "full",
+  "models": [
+    "anthropic/claude-fable-5.2",
+    "anthropic/claude-opus-5.5",
+    "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-haiku-5.5",
+    "openai/gpt-6.2-astra",
+    "openai/gpt-6.2-sol",
+    "openai/gpt-6.1-terra",
+    "google/gemini-4-neon",
+    "google/gemini-4-carbon",
+    "google/gemini-4-argon",
+    "google/gemini-3.8-flash",
+    "x-ai/grok-4.7",
+    "x-ai/grok-4.6",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4.1-flash",
+    "qwen/qwen4-max",
+    "moonshotai/kimi-k3.1-pro",
+    "z-ai/glm-5.4",
+    "minimax/minimax-m4",
+    "mistralai/mistral-large-4-0",
+    "meta/muse-spark-1.3"
+  ]
+}

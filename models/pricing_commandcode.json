@@ -1,0 +1,30 @@
+{
+  "moeda": "USD",
+  "unidade": "por 1 milhao de tokens; tarifas de pico (as mais caras) para estimativa conservadora",
+  "atualizado_em": "2026-12-04",
+  "fonte": "https://commandcode.ai/docs/resources/pricing-limits#models",
+  "fallback_per_1m": { "input": 10.0, "output": 50.0 },
+  "models": {
+    "claude-fable-5-2":               { "input_per_1m": 8.00,  "output_per_1m": 40.00 },
+    "claude-opus-5-5":                { "input_per_1m": 4.00,  "output_per_1m": 20.00 },
+    "claude-sonnet-5-5":              { "input_per_1m": 2.00,  "output_per_1m": 10.00 },
+    "claude-haiku-5-5":               { "input_per_1m": 0.10,  "output_per_1m": 0.50 },
+    "gpt-6.2-astra":                  { "input_per_1m": 8.00,  "output_per_1m": 40.00 },
+    "gpt-6.2-sol":                    { "input_per_1m": 2.00,  "output_per_1m": 10.00 },
+    "gpt-6.1-terra":                  { "input_per_1m": 1.00,  "output_per_1m": 5.00 },
+    "google/gemini-4-neon":           { "input_per_1m": 3.00,  "output_per_1m": 15.00 },
+    "google/gemini-4-carbon":         { "input_per_1m": 2.00,  "output_per_1m": 10.00 },
+    "google/gemini-4-argon":          { "input_per_1m": 2.00,  "output_per_1m": 10.00 },
+    "google/gemini-3.8-flash":        { "input_per_1m": 1.50,  "output_per_1m": 7.50 },
+    "xai/grok-4.7":                   { "input_per_1m": 2.00,  "output_per_1m": 6.00 },
+    "xai/grok-4.6":                   { "input_per_1m": 2.00,  "output_per_1m": 6.00 },
+    "deepseek/deepseek-v4-pro":       { "input_per_1m": 1.32,  "output_per_1m": 3.96 },
+    "deepseek/deepseek-v4.1-flash":   { "input_per_1m": 0.30,  "output_per_1m": 1.20 },
+    "Qwen/Qwen4-Max":                 { "input_per_1m": 1.50,  "output_per_1m": 4.50 },
+    "moonshotai/Kimi-K3.1-Pro":       { "input_per_1m": 2.00,  "output_per_1m": 10.00 },
+    "zai-org/GLM-5.4":                { "input_per_1m": 1.40,  "output_per_1m": 4.40 },
+    "minimax/minimax-m4":             { "input_per_1m": 10.00, "output_per_1m": 50.00 },
+    "mistral/mistral-large-4":        { "input_per_1m": 1.36,  "output_per_1m": 4.18 },
+    "meta/muse-spark-1.3":            { "input_per_1m": 1.25,  "output_per_1m": 4.25 }
+  }
+}

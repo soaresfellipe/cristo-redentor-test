@@ -1,0 +1,27 @@
+{
+  "source": "commandcode",
+  "variant": "full",
+  "models": [
+    { "id": "claude-fable-5-2", "endpoint": "/messages" },
+    { "id": "claude-opus-5-5", "endpoint": "/messages" },
+    { "id": "claude-sonnet-5-5", "endpoint": "/messages" },
+    { "id": "claude-haiku-5-5", "endpoint": "/messages" },
+    { "id": "gpt-6.2-astra", "endpoint": "/chat/completions" },
+    { "id": "gpt-6.2-sol", "endpoint": "/chat/completions" },
+    { "id": "gpt-6.1-terra", "endpoint": "/chat/completions" },
+    { "id": "google/gemini-4-neon", "endpoint": "/chat/completions" },
+    { "id": "google/gemini-4-carbon", "endpoint": "/chat/completions" },
+    { "id": "google/gemini-4-argon", "endpoint": "/chat/completions" },
+    { "id": "google/gemini-3.8-flash", "endpoint": "/chat/completions" },
+    { "id": "xai/grok-4.7", "endpoint": "/chat/completions" },
+    { "id": "xai/grok-4.6", "endpoint": "/chat/completions" },
+    { "id": "deepseek/deepseek-v4-pro", "endpoint": "/chat/completions" },
+    { "id": "deepseek/deepseek-v4.1-flash", "endpoint": "/chat/completions" },
+    { "id": "Qwen/Qwen4-Max", "endpoint": "/chat/completions" },
+    { "id": "moonshotai/Kimi-K3.1-Pro", "endpoint": "/chat/completions" },
+    { "id": "zai-org/GLM-5.4", "endpoint": "/chat/completions" },
+    { "id": "minimax/minimax-m4", "endpoint": "/chat/completions" },
+    { "id": "mistral/mistral-large-4", "endpoint": "/chat/completions" },
+    { "id": "meta/muse-spark-1.3", "endpoint": "/chat/completions" }
+  ]
+}

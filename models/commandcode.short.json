@@ -1,0 +1,8 @@
+{
+  "source": "commandcode",
+  "variant": "short",
+  "models": [
+    { "id": "claude-sonnet-5-5", "endpoint": "/messages" },
+    { "id": "gpt-6.2-sol", "endpoint": "/chat/completions" }
+  ]
+}

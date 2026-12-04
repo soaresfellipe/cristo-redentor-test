@@ -78,7 +78,8 @@ def _new_call(src, model_id, round_no):
     }
 
 
-def _base_metadata(src, model_id, prompt, round_no, endpoint):
+def _base_metadata(src, model_id, prompt, round_no, endpoint, reference=None,
+                   papel=None):
     return {
         "fonte": config.SOURCE_LABELS[src],
         "source": src,
@@ -86,6 +87,10 @@ def _base_metadata(src, model_id, prompt, round_no, endpoint):
         "prompt": prompt,
         "rodada": round_no,
         "data": _utc_now_iso(),
+        "referencia_caminho": reference["path"] if reference else None,
+        "referencia_sha256": reference["sha256"] if reference else None,
+        "referencia_enviada": False,
+        "papel": papel,
         "tokens_entrada": 0,
         "tokens_saida": 0,
         "custo_usd": 0.0,
@@ -109,8 +114,14 @@ def _summary_md(summary):
         f"- Inicio: {summary['data_inicio']} - Fim: {summary['data_fim']}",
         f"- Modo: {'dry-run (sem chamadas de API)' if summary['dry_run'] else 'real'}",
         f"- Modelos: lista `{summary['variant_modelos']}` - Rodadas: {summary['rounds']}",
+        f"- Layout do video: {summary['video_layout']}",
         f"- Status: **{summary['status']}**",
     ]
+    if summary.get("referencia_caminho"):
+        lines.append(
+            f"- Imagem de referencia: `{summary['referencia_caminho']}` "
+            f"(sha256 `{summary['referencia_sha256']}`)"
+        )
     if summary.get("motivo_aborto"):
         lines.append(f"- Motivo do aborto: {summary['motivo_aborto']}")
     lines += [
@@ -168,7 +179,7 @@ def _summary_md(summary):
 
 def run_benchmark(
     *,
-    source="both",
+    source="commandcode",
     models_variant="short",
     rounds=1,
     dry_run=False,
@@ -177,12 +188,15 @@ def run_benchmark(
     commandcode_prior_spend=0.0,
     prompt_path=None,
     models_dir=None,
+    reference_path=None,
+    video_layout="side-by-side",
     build_mp4=True,
 ):
     """Executa a corrida e devolve (codigo_de_saida, resumo)."""
     if rounds < 1:
         raise ValueError("--rounds deve ser >= 1")
     prompt = config.load_prompt(prompt_path)
+    reference = config.load_reference_image(reference_path)
     run_id = time.strftime("%Y%m%d-%H%M%S")
     out_root = Path(results_dir) / run_id
     attempts_root = out_root / "attempts"
@@ -223,6 +237,11 @@ def run_benchmark(
     calls = []
     aborted_reason = None
     started_at = _utc_now_iso()
+    # Margem conservadora de tokens de entrada quando ha imagem de referencia
+    # (bytes base64 em excesso de 4/3, ~1 token por 4 caracteres).
+    reference_extra_tokens = (
+        max(1, reference["size_bytes"] // 3) if reference else 0
+    )
 
     for src in selected:
         provider = providers[src]
@@ -237,14 +256,19 @@ def run_benchmark(
                     attempts_root / src / _slug(model_id) / f"round-{round_no:02d}"
                 )
                 attempt_dir.mkdir(parents=True, exist_ok=True)
+                papel = "baseline" if entry.get("role") == "baseline" else None
                 metadata = _base_metadata(
-                    src, model_id, prompt, round_no, entry.get("endpoint")
+                    src, model_id, prompt, round_no, entry.get("endpoint"),
+                    reference=reference, papel=papel,
                 )
 
                 # Teto da Command Code: verificacao antes de cada chamada (Requisito 8).
                 if budget is not None and src == "commandcode" and not dry_run:
                     try:
-                        budget.check_before_call(model_id, len(prompt), MAX_TOKENS)
+                        budget.check_before_call(
+                            model_id, len(prompt), MAX_TOKENS,
+                            extra_input_tokens=reference_extra_tokens,
+                        )
                     except BudgetExceededError as exc:
                         metadata.update(status="abortado", erro=str(exc))
                         _write_json(attempt_dir / "metadata.json", metadata)
@@ -261,7 +285,7 @@ def run_benchmark(
                 try:
                     result = provider.chat(
                         model_id, prompt, endpoint=entry.get("endpoint"),
-                        round_no=round_no,
+                        round_no=round_no, reference=reference,
                     )
                     # Persistencia imediata: nenhuma resposta de modelo pode se
                     # perder, mesmo que a sanitizacao ou o render falhem depois.
@@ -302,6 +326,7 @@ def run_benchmark(
                         "endpoint": result.get("endpoint") or entry.get("endpoint"),
                         "motivo_parada": finish_reason,
                         "truncada": truncada,
+                        "referencia_enviada": bool(result.get("reference_sent")),
                     }
                     try:
                         svg = extract_svg(raw_text or "")
@@ -360,6 +385,9 @@ def run_benchmark(
                         ),
                         "motivo_parada": resultado.get("motivo_parada"),
                         "truncada": resultado.get("truncada", False),
+                        "referencia_enviada": resultado.get(
+                            "referencia_enviada", False
+                        ),
                     })
                     call.update({
                         "status": "erro",
@@ -411,7 +439,11 @@ def run_benchmark(
         clips.append({"png": png, "label": call["modelo"], "sublabel": sublabel})
     if build_mp4 and clips:
         try:
-            build_video(prompt, clips, out_root / "video.mp4", out_root / "video_tmp")
+            build_video(
+                prompt, clips, out_root / "video.mp4", out_root / "video_tmp",
+                layout=video_layout,
+                reference_path=reference["resolved_path"] if reference else None,
+            )
             video_rel = "video.mp4"
         except VideoError as exc:
             video_error = str(exc)[:500]
@@ -426,6 +458,9 @@ def run_benchmark(
         "prompt": prompt,
         "variant_modelos": models_variant,
         "rounds": rounds,
+        "video_layout": video_layout,
+        "referencia_caminho": reference["path"] if reference else None,
+        "referencia_sha256": reference["sha256"] if reference else None,
         "status": "abortado" if aborted_reason else "ok",
         "motivo_aborto": aborted_reason,
         "teto_commandcode_usd": commandcode_max_usd,

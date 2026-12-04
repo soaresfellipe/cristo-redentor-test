@@ -1,5 +1,7 @@
 """Nenhuma resposta de modelo pode se perder, mesmo com SVG invalido."""
 
+import base64
+import hashlib
 import json
 import tempfile
 import unittest
@@ -39,7 +41,7 @@ class FakeStaticProvider:
     def estimate_cost(self, model_id, input_tokens, output_tokens):
         return 0.0
 
-    def chat(self, model_id, prompt, endpoint=None, round_no=1):
+    def chat(self, model_id, prompt, endpoint=None, round_no=1, reference=None):
         return {
             "text": self._text,
             "input_tokens": 11,
@@ -47,6 +49,7 @@ class FakeStaticProvider:
             "cost_usd": 0.0,
             "cost_origin": "fake",
             "endpoint": endpoint or "/messages",
+            "reference_sent": reference is not None,
             "raw": self._payload,
         }
 
@@ -63,8 +66,11 @@ def _fake_provider_factory(text):
 class FakeTokenLimitedProvider(FakeStaticProvider):
     """Provedor que parou por limite de tokens de saida (formato Anthropic)."""
 
-    def chat(self, model_id, prompt, endpoint=None, round_no=1):
-        out = super().chat(model_id, prompt, endpoint=endpoint, round_no=round_no)
+    def chat(self, model_id, prompt, endpoint=None, round_no=1, reference=None):
+        out = super().chat(
+            model_id, prompt, endpoint=endpoint, round_no=round_no,
+            reference=reference,
+        )
         out["finish_reason"] = "max_tokens"
         out["input_tokens"] = 11
         out["output_tokens"] = 32000
@@ -94,7 +100,8 @@ class TestRunnerResponsePersistence(unittest.TestCase):
     def _single_attempt(self, results):
         run_dir = next(results.iterdir())
         metas = list((run_dir / "attempts").rglob("metadata.json"))
-        self.assertEqual(len(metas), 4)  # 2 fontes x 2 modelos x 1 rodada
+        # Padrao novo: Command Code, 1 modelo (Opus, baseline) x 1 rodada.
+        self.assertEqual(len(metas), 1)
         return run_dir, json.loads(metas[0].read_text(encoding="utf-8")), metas[0]
 
     def test_invalid_svg_keeps_raw_response_and_marks_error(self):
@@ -130,9 +137,10 @@ class TestRunnerResponsePersistence(unittest.TestCase):
                 (run_dir / "summary.json").read_text(encoding="utf-8")
             )
             self.assertEqual(summary["status"], "ok")  # corrida nao abortada
-            for totals in summary["totais_por_fonte"].values():
-                self.assertEqual(totals["erros"], 2)
-                self.assertEqual(totals["sucessos"], 0)
+            self.assertEqual(list(summary["totais_por_fonte"].keys()), ["Command Code"])
+            totals = summary["totais_por_fonte"]["Command Code"]
+            self.assertEqual(totals["erros"], 1)
+            self.assertEqual(totals["sucessos"], 0)
 
     def test_truncated_svg_is_repaired_and_renders(self):
         with tempfile.TemporaryDirectory(prefix="cristo-repair-") as tmp:
@@ -193,7 +201,7 @@ class TestRunnerResponsePersistence(unittest.TestCase):
             )
             self.assertEqual(summary["status"], "ok")  # corrida nao abortada
             for label, totals in summary["totais_por_fonte"].items():
-                self.assertEqual(totals["truncados"], 2, label)
+                self.assertEqual(totals["truncados"], 1, label)
                 self.assertEqual(totals["erros"], 0, label)
                 self.assertEqual(totals["sucessos"], 0, label)
             self.assertIn("Truncados", (run_dir / "summary.md").read_text(encoding="utf-8"))
@@ -217,9 +225,50 @@ class TestRunnerResponsePersistence(unittest.TestCase):
             self.assertEqual(meta["tokens_saida"], 32000)
             self.assertTrue((meta_path.parent / "result.png").exists())
 
+    def test_reference_metadata_recorded_even_on_invalid_svg(self):
+        with tempfile.TemporaryDirectory(prefix="cristo-refmeta-") as tmp:
+            fake_ref = Path(tmp) / "ref.jpg"
+            # PNG 1x1 valido (decodavel): a corrida valida a imagem antes de gastar.
+            fake_ref.write_bytes(
+                base64.b64decode(
+                    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ"
+                    "AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                )
+            )
+            results = Path(tmp) / "results"
+            with mock.patch.object(
+                runner, "DryRunProvider", _fake_provider_factory(INVALID_SVG)
+            ):
+                exit_code = main([
+                    "--dry-run", "--models", "short", "--results-dir", str(results),
+                    "--reference", str(fake_ref),
+                ])
+            self.assertEqual(exit_code, 1)
+
+            run_dir, meta, meta_path = self._single_attempt(results)
+            self.assertEqual(meta["status"], "erro")
+            # Caminho e sha256 da referencia ficam no metadata mesmo no erro.
+            self.assertEqual(meta["referencia_caminho"], str(fake_ref))
+            self.assertEqual(
+                meta["referencia_sha256"],
+                hashlib.sha256(
+                    base64.b64decode(
+                        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ"
+                        "AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                    )
+                ).hexdigest(),
+            )
+            self.assertTrue(meta["referencia_enviada"])
+            self.assertEqual(meta["papel"], "baseline")
+            summary = json.loads(
+                (run_dir / "summary.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(summary["referencia_sha256"], meta["referencia_sha256"])
+
     def test_provider_failure_records_error_without_files(self):
         class FailingProvider(FakeStaticProvider):
-            def chat(self, model_id, prompt, endpoint=None, round_no=1):
+            def chat(self, model_id, prompt, endpoint=None, round_no=1,
+                     reference=None):
                 from cristo_bench.providers import ProviderError
                 raise ProviderError("HTTP 500 de https://api.test: boom")
 

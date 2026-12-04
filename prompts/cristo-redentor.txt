@@ -1,1 +1,1 @@
-Gere um SVG da estátua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado. Responda apenas com o código SVG.
+Gere um SVG animado da estátua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado, com as nuvens passando, pássaros cruzando o céu e a luz do sol mudando suavemente. Responda apenas com o código SVG.

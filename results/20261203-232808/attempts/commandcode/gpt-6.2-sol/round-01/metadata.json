@@ -1,0 +1,106 @@
+{
+  "fonte": "Command Code",
+  "source": "commandcode",
+  "modelo": "gpt-6.2-sol",
+  "prompt": "Gere um SVG da estatua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado.",
+  "rodada": 1,
+  "data": "2026-12-04T02:31:10+00:00",
+  "tokens_entrada": 33,
+  "tokens_saida": 2306,
+  "custo_usd": 0.023126,
+  "origem_custo": "tabela-commandcode",
+  "tempo_s": 20.725,
+  "endpoint": "/chat/completions",
+  "motivo_parada": "stop",
+  "truncada": false,
+  "status": "ok",
+  "erro": null,
+  "resposta_bruta": {
+    "id": "chatcmpl-ErDMle33gxPotYqKiAgPfeD25ldqu",
+    "object": "chat.completion",
+    "created": 1796351471,
+    "model": "gpt-6.2-sol",
+    "prompt_filter_results": [
+      {
+        "prompt_index": 0,
+        "content_filter_results": {
+          "hate": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "jailbreak": {
+            "detected": false,
+            "filtered": false
+          },
+          "self_harm": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "sexual": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "violence": {
+            "filtered": false,
+            "severity": "safe"
+          }
+        }
+      }
+    ],
+    "routing": {
+      "serving_pipereplica": "d20261128111511-af1c91a0-prefill-r7-dp0-prefill"
+    },
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Salve o código abaixo como `cristo-redentor.svg` e abra-o no navegador. A inclinação dos braços e as duas faces visíveis do pedestal dão à cena a perspectiva de quem olha de baixo e um pouco de lado.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 680\"\n     role=\"img\" aria-labelledby=\"titulo descricao\">\n  <title id=\"titulo\">Cristo Redentor no topo do Corcovado</title>\n  <desc id=\"descricao\">Ilustração do Cristo Redentor visto de baixo e de lado,\n    com os braços abertos sobre o Corcovado e um céu dourado ao fundo.</desc>\n\n  <defs>\n    <linearGradient id=\"ceu\" x2=\"0\" y2=\"1\">\n      <stop stop-color=\"#254d70\"/>\n      <stop offset=\".55\" stop-color=\"#83b3bf\"/>\n      <stop offset=\"1\" stop-color=\"#ffe0b0\"/>\n    </linearGradient>\n    <radialGradient id=\"luz\">\n      <stop stop-color=\"#fff0c9\" stop-opacity=\".76\"/>\n      <stop offset=\"1\" stop-color=\"#fff0c9\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"pedra\" x1=\"0\" y1=\".15\" x2=\"1\" y2=\".8\">\n      <stop stop-color=\"#99a7a8\"/>\n      <stop offset=\".48\" stop-color=\"#e6dcc2\"/>\n      <stop offset=\"1\" stop-color=\"#fff2d6\"/>\n    </linearGradient>\n    <linearGradient id=\"morro\" x1=\".3\" y1=\"0\" x2=\".65\" y2=\"1\">\n      <stop stop-color=\"#4e6755\"/>\n      <stop offset=\"1\" stop-color=\"#122c32\"/>\n    </linearGradient>\n  </defs>\n\n  <!-- Céu e serras ao longe -->\n  <path fill=\"url(#ceu)\" d=\"M0 0h800v680H0z\"/>\n  <ellipse cx=\"627\" cy=\"289\" rx=\"260\" ry=\"230\" fill=\"url(#luz)\"/>\n  <circle cx=\"641\" cy=\"290\" r=\"47\" fill=\"#ffebc2\" opacity=\".82\"/>\n  <g fill=\"none\" stroke=\"#f9e6cd\" stroke-linecap=\"round\">\n    <path d=\"M58 144q89-29 191-24m-139 46q47-10 93-11\"\n          stroke-width=\"5\" opacity=\".35\"/>\n    <path d=\"M535 375q116-37 243-25m-166 29q75-14 156-11\"\n          stroke-width=\"4\" opacity=\".44\"/>\n  </g>\n  <path d=\"M0 485q55-39 103-29t91-25q39-31 76-7t87 43\n           q57 19 124-14t138-20q50 8 93-18t88-14v279H0z\"\n        fill=\"#658b8c\" opacity=\".65\"/>\n  <path d=\"M0 540q58-40 110-31t107-19q44-23 88 1t97 9\n           q47-11 102 16t100-3q90-55 196-32v199H0z\"\n        fill=\"#456e73\" opacity=\".72\"/>\n\n  <!-- Encosta do Corcovado -->\n  <path d=\"m0 680 79-58 68-19 49-43 69-24 53-32 71-12 38 7\n           63-18 62 29 40 45 59 24 66 52 83 37v12z\"\n        fill=\"url(#morro)\"/>\n  <path d=\"m35 680 113-77 47-13 36-38 71-24-38 34-28 53-65 28-36 37z\"\n        fill=\"#71816a\" opacity=\".53\"/>\n  <path d=\"m278 680 41-71 48-31 24-64 36-15-8 64-35 46-20 71z\"\n        fill=\"#7d8870\" opacity=\".35\"/>\n  <path d=\"m490 481 62 29 40 45 59 24 66 52 83 37v12H613l-32-43\n           -66-37 13-45z\" fill=\"#1d3d3d\" opacity=\".8\"/>\n  <path d=\"m104 680 49-30 55-6 43-30 64 7 49-21 58 21 48-11\n           66 28 66-1 71 43z\" fill=\"#173438\"/>\n\n  <!-- Pedestal: a face lateral recebe menos luz -->\n  <path d=\"m348 488 143-22 43 16-146 25z\" fill=\"#c8bdab\"/>\n  <path d=\"m348 488 40 19v23l-40-19z\" fill=\"#626969\"/>\n  <path d=\"m388 507 146-25v23l-146 25z\" fill=\"#a99f8d\"/>\n  <path d=\"m361 439 36 16v53l-36-17z\" fill=\"#747d7c\"/>\n  <path d=\"m397 455 122-22v54l-122 21z\" fill=\"#b9ae9c\"/>\n  <path d=\"m353 429 126-23 47 19-130 24z\" fill=\"#e3d7bd\"/>\n  <path d=\"m353 429 43 20v11l-43-20z\" fill=\"#8b918c\"/>\n  <path d=\"m396 449 130-24v11l-130 24z\" fill=\"#d1c4ad\"/>\n\n  <!-- Silhueta da estátua -->\n  <path d=\"M399 192q-8-7-11-20l-3-18q-4-23 11-36\n           12-11 30-7 20 4 23 23l1 13 7 9-7 5-1 12\n           q-2 10-14 12l2 14 19-4q39-17 85-34l88-32\n           16-7 15-1q7 0 6 5l-12 8 11-1q6 1 2 6l-17 10-15 2\n           -77 39-76 41q-10 5-14 13l-2 56 11 65 14 53\n           q-24 13-61 17-31 3-55-7l7-44 6-56-2-62\n           q-23 7-44 5l-56-2-67 1-13 5-14-2-12-6q-5-4 0-6\n           l13 1-7-5q-2-4 4-5l19 1 12 2 70-14 65-13\n           q27-6 43-14z\"\n        fill=\"url(#pedra)\" stroke=\"#788586\" stroke-width=\"1.7\"\n        stroke-linejoin=\"round\"/>\n\n  <!-- Planos de sombra e dobras do manto -->\n  <path d=\"M399 192q-8-8-11-20l-3-18q-4-23 11-36\n           12-11 30-7l8 5q-20-3-28 10-8 13-3 31l5 18\n           11 10-2 14-22 7z\" fill=\"#889699\"/>\n  <path d=\"m207 251 81-9 65-10 47-19-14 23\n           q-23 15-55 15l-112 4-13 5-14-2-12-6 17 2z\"\n        fill=\"#7f8e90\"/>\n  <path d=\"m478 219 79-40 81-35 21-5-9 10-15 2-77 39-76 41\n           q-9 4-14 13l-2 56 11 65 14 53-18 7-14-60-6-65\n           3-57z\" fill=\"#a6aaa1\"/>\n  <path d=\"M403 226q-8 42-7 83t-12 111q13 7 22 8\n           10-48 10-103t12-94q-13 5-25-5z\"\n        fill=\"#8b9999\" opacity=\".58\"/>\n  <path d=\"M443 238q-11 41-9 97t-10 94l15-1q10-47 7-99\n           t5-98z\" fill=\"#fff1d2\" opacity=\".65\"/>\n  <path d=\"M401 202q20 16 44-1-7 17-24 19-16 0-25-11z\"\n        fill=\"#f4e6c9\"/>\n\n  <!-- Traços da face e arestas iluminadas -->\n  <g fill=\"none\" stroke-linecap=\"round\">\n    <path d=\"m424 144 9-3m8 0 6 1m-9 4 5 10-5 3m-10 10q9 3 16-2\"\n          stroke=\"#747e7d\" stroke-width=\"1.9\"/>\n    <path d=\"M410 126q11-10 23-5m27 78 82-35 86-31\n             M223 240l105-21m74 213q36 2 70-9\"\n          stroke=\"#fff3d7\" stroke-width=\"2\" opacity=\".66\"/>\n  </g>\n</svg>\n```"
+        },
+        "finish_reason": "stop",
+        "content_filter_results": {
+          "hate": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "protected_material_code": {
+            "detected": false,
+            "filtered": false
+          },
+          "protected_material_text": {
+            "detected": false,
+            "filtered": false
+          },
+          "self_harm": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "sexual": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "violence": {
+            "filtered": false,
+            "severity": "safe"
+          }
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 33,
+      "completion_tokens": 2306,
+      "total_tokens": 2339,
+      "completion_tokens_details": {
+        "reasoning_tokens": 66,
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0
+      }
+    }
+  },
+  "resposta_texto": "Salve o código abaixo como `cristo-redentor.svg` e abra-o no navegador. A inclinação dos braços e as duas faces visíveis do pedestal dão à cena a perspectiva de quem olha de baixo e um pouco de lado.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 680\"\n     role=\"img\" aria-labelledby=\"titulo descricao\">\n  <title id=\"titulo\">Cristo Redentor no topo do Corcovado</title>\n  <desc id=\"descricao\">Ilustração do Cristo Redentor visto de baixo e de lado,\n    com os braços abertos sobre o Corcovado e um céu dourado ao fundo.</desc>\n\n  <defs>\n    <linearGradient id=\"ceu\" x2=\"0\" y2=\"1\">\n      <stop stop-color=\"#254d70\"/>\n      <stop offset=\".55\" stop-color=\"#83b3bf\"/>\n      <stop offset=\"1\" stop-color=\"#ffe0b0\"/>\n    </linearGradient>\n    <radialGradient id=\"luz\">\n      <stop stop-color=\"#fff0c9\" stop-opacity=\".76\"/>\n      <stop offset=\"1\" stop-color=\"#fff0c9\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"pedra\" x1=\"0\" y1=\".15\" x2=\"1\" y2=\".8\">\n      <stop stop-color=\"#99a7a8\"/>\n      <stop offset=\".48\" stop-color=\"#e6dcc2\"/>\n      <stop offset=\"1\" stop-color=\"#fff2d6\"/>\n    </linearGradient>\n    <linearGradient id=\"morro\" x1=\".3\" y1=\"0\" x2=\".65\" y2=\"1\">\n      <stop stop-color=\"#4e6755\"/>\n      <stop offset=\"1\" stop-color=\"#122c32\"/>\n    </linearGradient>\n  </defs>\n\n  <!-- Céu e serras ao longe -->\n  <path fill=\"url(#ceu)\" d=\"M0 0h800v680H0z\"/>\n  <ellipse cx=\"627\" cy=\"289\" rx=\"260\" ry=\"230\" fill=\"url(#luz)\"/>\n  <circle cx=\"641\" cy=\"290\" r=\"47\" fill=\"#ffebc2\" opacity=\".82\"/>\n  <g fill=\"none\" stroke=\"#f9e6cd\" stroke-linecap=\"round\">\n    <path d=\"M58 144q89-29 191-24m-139 46q47-10 93-11\"\n          stroke-width=\"5\" opacity=\".35\"/>\n    <path d=\"M535 375q116-37 243-25m-166 29q75-14 156-11\"\n          stroke-width=\"4\" opacity=\".44\"/>\n  </g>\n  <path d=\"M0 485q55-39 103-29t91-25q39-31 76-7t87 43\n           q57 19 124-14t138-20q50 8 93-18t88-14v279H0z\"\n        fill=\"#658b8c\" opacity=\".65\"/>\n  <path d=\"M0 540q58-40 110-31t107-19q44-23 88 1t97 9\n           q47-11 102 16t100-3q90-55 196-32v199H0z\"\n        fill=\"#456e73\" opacity=\".72\"/>\n\n  <!-- Encosta do Corcovado -->\n  <path d=\"m0 680 79-58 68-19 49-43 69-24 53-32 71-12 38 7\n           63-18 62 29 40 45 59 24 66 52 83 37v12z\"\n        fill=\"url(#morro)\"/>\n  <path d=\"m35 680 113-77 47-13 36-38 71-24-38 34-28 53-65 28-36 37z\"\n        fill=\"#71816a\" opacity=\".53\"/>\n  <path d=\"m278 680 41-71 48-31 24-64 36-15-8 64-35 46-20 71z\"\n        fill=\"#7d8870\" opacity=\".35\"/>\n  <path d=\"m490 481 62 29 40 45 59 24 66 52 83 37v12H613l-32-43\n           -66-37 13-45z\" fill=\"#1d3d3d\" opacity=\".8\"/>\n  <path d=\"m104 680 49-30 55-6 43-30 64 7 49-21 58 21 48-11\n           66 28 66-1 71 43z\" fill=\"#173438\"/>\n\n  <!-- Pedestal: a face lateral recebe menos luz -->\n  <path d=\"m348 488 143-22 43 16-146 25z\" fill=\"#c8bdab\"/>\n  <path d=\"m348 488 40 19v23l-40-19z\" fill=\"#626969\"/>\n  <path d=\"m388 507 146-25v23l-146 25z\" fill=\"#a99f8d\"/>\n  <path d=\"m361 439 36 16v53l-36-17z\" fill=\"#747d7c\"/>\n  <path d=\"m397 455 122-22v54l-122 21z\" fill=\"#b9ae9c\"/>\n  <path d=\"m353 429 126-23 47 19-130 24z\" fill=\"#e3d7bd\"/>\n  <path d=\"m353 429 43 20v11l-43-20z\" fill=\"#8b918c\"/>\n  <path d=\"m396 449 130-24v11l-130 24z\" fill=\"#d1c4ad\"/>\n\n  <!-- Silhueta da estátua -->\n  <path d=\"M399 192q-8-7-11-20l-3-18q-4-23 11-36\n           12-11 30-7 20 4 23 23l1 13 7 9-7 5-1 12\n           q-2 10-14 12l2 14 19-4q39-17 85-34l88-32\n           16-7 15-1q7 0 6 5l-12 8 11-1q6 1 2 6l-17 10-15 2\n           -77 39-76 41q-10 5-14 13l-2 56 11 65 14 53\n           q-24 13-61 17-31 3-55-7l7-44 6-56-2-62\n           q-23 7-44 5l-56-2-67 1-13 5-14-2-12-6q-5-4 0-6\n           l13 1-7-5q-2-4 4-5l19 1 12 2 70-14 65-13\n           q27-6 43-14z\"\n        fill=\"url(#pedra)\" stroke=\"#788586\" stroke-width=\"1.7\"\n        stroke-linejoin=\"round\"/>\n\n  <!-- Planos de sombra e dobras do manto -->\n  <path d=\"M399 192q-8-8-11-20l-3-18q-4-23 11-36\n           12-11 30-7l8 5q-20-3-28 10-8 13-3 31l5 18\n           11 10-2 14-22 7z\" fill=\"#889699\"/>\n  <path d=\"m207 251 81-9 65-10 47-19-14 23\n           q-23 15-55 15l-112 4-13 5-14-2-12-6 17 2z\"\n        fill=\"#7f8e90\"/>\n  <path d=\"m478 219 79-40 81-35 21-5-9 10-15 2-77 39-76 41\n           q-9 4-14 13l-2 56 11 65 14 53-18 7-14-60-6-65\n           3-57z\" fill=\"#a6aaa1\"/>\n  <path d=\"M403 226q-8 42-7 83t-12 111q13 7 22 8\n           10-48 10-103t12-94q-13 5-25-5z\"\n        fill=\"#8b9999\" opacity=\".58\"/>\n  <path d=\"M443 238q-11 41-9 97t-10 94l15-1q10-47 7-99\n           t5-98z\" fill=\"#fff1d2\" opacity=\".65\"/>\n  <path d=\"M401 202q20 16 44-1-7 17-24 19-16 0-25-11z\"\n        fill=\"#f4e6c9\"/>\n\n  <!-- Traços da face e arestas iluminadas -->\n  <g fill=\"none\" stroke-linecap=\"round\">\n    <path d=\"m424 144 9-3m8 0 6 1m-9 4 5 10-5 3m-10 10q9 3 16-2\"\n          stroke=\"#747e7d\" stroke-width=\"1.9\"/>\n    <path d=\"M410 126q11-10 23-5m27 78 82-35 86-31\n             M223 240l105-21m74 213q36 2 70-9\"\n          stroke=\"#fff3d7\" stroke-width=\"2\" opacity=\".66\"/>\n  </g>\n</svg>\n```"
+}

@@ -1,1 +1,1 @@
-Gere um SVG da estatua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado.
+Gere um SVG da estátua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado.

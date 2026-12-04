@@ -1,0 +1,99 @@
+{
+  "run_id": "20261203-232808",
+  "data_inicio": "2026-12-04T02:28:09+00:00",
+  "data_fim": "2026-12-04T02:31:47+00:00",
+  "dry_run": false,
+  "prompt": "Gere um SVG da estatua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado.",
+  "variant_modelos": "short",
+  "rounds": 1,
+  "status": "ok",
+  "motivo_aborto": null,
+  "teto_commandcode_usd": 30.0,
+  "commandcode_gasto_acumulado_usd": 0.130572,
+  "video": "video.mp4",
+  "video_erro": null,
+  "resultados_dir": "results/20261203-232808",
+  "totais_por_fonte": {
+    "OpenRouter": {
+      "chamadas": 2,
+      "sucessos": 2,
+      "truncados": 0,
+      "erros": 0,
+      "custo_usd": 0.094642
+    },
+    "Command Code": {
+      "chamadas": 2,
+      "sucessos": 2,
+      "truncados": 0,
+      "erros": 0,
+      "custo_usd": 0.130572
+    }
+  },
+  "custo_total_usd": 0.225214,
+  "chamadas": [
+    {
+      "source": "openrouter",
+      "fonte": "OpenRouter",
+      "modelo": "anthropic/claude-sonnet-5.5",
+      "rodada": 1,
+      "status": "ok",
+      "endpoint": "/chat/completions",
+      "tokens_entrada": 53,
+      "tokens_saida": 6818,
+      "custo_usd": 0.068286,
+      "origem_custo": "api",
+      "tempo_s": 53.774,
+      "motivo_parada": "stop",
+      "truncada": false,
+      "erro": null
+    },
+    {
+      "source": "openrouter",
+      "fonte": "OpenRouter",
+      "modelo": "openai/gpt-6.2-sol",
+      "rodada": 1,
+      "status": "ok",
+      "endpoint": "/chat/completions",
+      "tokens_entrada": 33,
+      "tokens_saida": 2629,
+      "custo_usd": 0.026356,
+      "origem_custo": "api",
+      "tempo_s": 37.315,
+      "motivo_parada": "stop",
+      "truncada": false,
+      "erro": null
+    },
+    {
+      "source": "commandcode",
+      "fonte": "Command Code",
+      "modelo": "claude-sonnet-5-5",
+      "rodada": 1,
+      "status": "ok",
+      "endpoint": "/messages",
+      "tokens_entrada": 53,
+      "tokens_saida": 10734,
+      "custo_usd": 0.107446,
+      "origem_custo": "tabela-commandcode",
+      "tempo_s": 87.784,
+      "motivo_parada": "end_turn",
+      "truncada": false,
+      "erro": null
+    },
+    {
+      "source": "commandcode",
+      "fonte": "Command Code",
+      "modelo": "gpt-6.2-sol",
+      "rodada": 1,
+      "status": "ok",
+      "endpoint": "/chat/completions",
+      "tokens_entrada": 33,
+      "tokens_saida": 2306,
+      "custo_usd": 0.023126,
+      "origem_custo": "tabela-commandcode",
+      "tempo_s": 20.725,
+      "motivo_parada": "stop",
+      "truncada": false,
+      "erro": null
+    }
+  ]
+}

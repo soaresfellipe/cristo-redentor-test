@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f3f8c"/>
+      <stop offset="0.55" stop-color="#3f8ad6"/>
+      <stop offset="1" stop-color="#a9d8f5"/>
+    </linearGradient>
+    <radialGradient id="sol" cx="0.85" cy="0.1" r="0.5">
+      <stop offset="0" stop-color="#fff8dc" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff8dc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pedFrente" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9cfc8"/>
+      <stop offset="1" stop-color="#e6e9e3"/>
+    </linearGradient>
+    <linearGradient id="manto" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b3bbb3"/>
+      <stop offset="0.5" stop-color="#dfe4dd"/>
+      <stop offset="1" stop-color="#f1f3ee"/>
+    </linearGradient>
+    <linearGradient id="mangaSombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9ece6"/>
+      <stop offset="1" stop-color="#9aa49b"/>
+    </linearGradient>
+    <linearGradient id="rocha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d6a5f"/>
+      <stop offset="1" stop-color="#2f2e29"/>
+    </linearGradient>
+    <filter id="nuvem" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="suave">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <!-- Céu -->
+  <rect width="800" height="1000" fill="url(#ceu)"/>
+  <rect width="800" height="1000" fill="url(#sol)"/>
+
+  <!-- Nuvens -->
+  <g fill="#ffffff" filter="url(#nuvem)" opacity="0.9">
+    <ellipse cx="130" cy="150" rx="120" ry="28"/>
+    <ellipse cx="200" cy="130" rx="80" ry="26"/>
+    <ellipse cx="620" cy="210" rx="130" ry="26"/>
+    <ellipse cx="560" cy="190" rx="70" ry="24"/>
+    <ellipse cx="300" cy="500" rx="170" ry="24" opacity="0.8"/>
+    <ellipse cx="660" cy="560" rx="150" ry="22" opacity="0.8"/>
+    <ellipse cx="90" cy="600" rx="110" ry="20" opacity="0.7"/>
+    <ellipse cx="420" cy="80" rx="90" ry="14" opacity="0.7"/>
+  </g>
+
+  <!-- Braço direito (do observador, mais distante) -->
+  <g>
+    <path d="M437,345 L600,352 L618,392 Q525,440 437,418 Z" fill="url(#mangaSombra)"/>
+    <path d="M470,360 Q480,400 475,425 M515,365 Q525,405 520,432 M560,370 Q568,405 565,432" stroke="#8a948b" stroke-width="2" fill="none" opacity="0.7"/>
+    <!-- mão -->
+    <path d="M600,352 L672,362 L694,368 L690,376 L672,376 L694,382 L688,388 L664,384 L618,392 Z" fill="#dfe3dc"/>
+    <path d="M618,392 L664,384 L688,388 L660,394 Z" fill="#8f998f"/>
+  </g>
+
+  <!-- Pedestal -->
+  <g>
+    <!-- base larga -->
+    <polygon points="215,870 300,845 300,885 215,905" fill="#aab1a9"/>
+    <polygon points="300,845 540,845 560,885 300,885" fill="url(#pedFrente)"/>
+    <!-- corpo do pedestal: face lateral esquerda -->
+    <polygon points="300,845 322,655 346,650 346,845" fill="#9ea69e"/>
+    <!-- face frontal -->
+    <polygon points="346,845 346,650 482,650 520,845" fill="url(#pedFrente)"/>
+    <!-- faixas -->
+    <path d="M346,790 L514,790 M346,730 L503,730 M346,680 L492,680" stroke="#a5ada4" stroke-width="2" opacity="0.8"/>
+    <!-- porta/capela -->
+    <path d="M395,845 L395,775 Q430,745 465,775 L470,845 Z" fill="#6f776f" opacity="0.85"/>
+    <path d="M405,845 L405,782 Q432,760 458,782 L462,845 Z" fill="#4c534d" opacity="0.8"/>
+    <!-- borda superior vista de baixo -->
+    <polygon points="322,655 346,650 482,650 478,662 330,668" fill="#7f887f"/>
+  </g>
+
+  <!-- Corpo / túnica -->
+  <g>
+    <path d="M350,655 L353,500 L360,385 Q362,347 388,338 L418,338 Q444,347 447,385 L456,500 L482,655 Z" fill="url(#manto)"/>
+    <!-- sombra lateral esquerda -->
+    <path d="M350,655 L353,500 L360,385 Q362,347 388,338 L395,340 Q380,380 385,500 L392,655 Z" fill="#9aa49b" opacity="0.55"/>
+    <!-- dobras -->
+    <g stroke="#8a948b" stroke-width="2" fill="none" opacity="0.75">
+      <path d="M400,420 Q398,540 392,650"/>
+      <path d="M425,430 Q430,540 440,650"/>
+      <path d="M375,470 Q372,560 368,650"/>
+      <path d="M410,380 Q408,420 404,450"/>
+    </g>
+    <!-- cinto/faixa -->
+    <path d="M354,500 Q405,520 456,500" stroke="#a9b1a8" stroke-width="5" fill="none" opacity="0.7"/>
+    <!-- decote em V -->
+    <path d="M388,338 L404,385 L418,338" fill="#9aa49b"/>
+  </g>
+
+  <!-- Braço esquerdo (do observador, mais próximo) -->
+  <g>
+    <path d="M365,342 L130,300 L96,330 Q200,435 365,425 Z" fill="url(#mangaSombra)"/>
+    <path d="M365,342 L130,300 L118,312 L365,360 Z" fill="#f3f5f0" opacity="0.7"/>
+    <path d="M300,375 Q290,410 300,428 M240,362 Q225,400 238,428 M180,345 Q165,380 175,410" stroke="#7f897f" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <!-- mão -->
+    <path d="M130,300 L62,284 L36,282 L40,291 L58,294 L30,301 L38,308 L62,306 L40,318 L50,324 L96,330 Z" fill="#d9ded7"/>
+    <path d="M96,330 L50,324 L62,312 L120,316 Z" fill="#8f998f"/>
+  </g>
+
+  <!-- Ombros -->
+  <path d="M360,385 Q362,342 392,336 L416,336 Q446,342 448,385 Q404,360 360,385 Z" fill="#e4e8e1"/>
+
+  <!-- Pescoço -->
+  <path d="M388,322 L418,322 L422,342 Q404,352 386,342 Z" fill="#c4cac3"/>
+
+  <!-- Cabeça (vista de baixo, levemente inclinada) -->
+  <g>
+    <!-- cabelo atrás -->
+    <path d="M376,268 Q374,232 404,228 Q434,232 430,268 L432,305 Q420,318 404,320 Q388,318 376,305 Z" fill="#9aa49b"/>
+    <!-- rosto -->
+    <path d="M385,262 Q386,242 404,240 Q422,242 423,262 L420,288 Q414,308 404,310 Q394,308 388,288 Z" fill="#e6e9e3"/>
+    <!-- sombra sob o queixo -->
+    <path d="M388,288 Q394,310 404,311 Q414,310 420,288 Q404,300 388,288 Z" fill="#8f998f"/>
+    <!-- cabelo topo -->
+    <path d="M382,260 Q380,232 404,229 Q428,232 426,260 Q420,244 404,244 Q388,244 382,260 Z" fill="#7e887f"/>
+    <!-- feições -->
+    <path d="M395,266 L401,266 M408,266 L414,266" stroke="#6b756c" stroke-width="2.2"/>
+    <path d="M404,268 L402,283 L407,283" stroke="#7b857c" stroke-width="2" fill="none"/>
+    <path d="M398,293 Q404,296 410,293" stroke="#6b756c" stroke-width="1.8" fill="none"/>
+    <!-- luz lateral -->
+    <path d="M418,246 Q424,262 420,288" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- Topo do morro: rocha -->
+  <path d="M0,1000 L0,905 Q60,880 130,893 L215,905 L215,870 L560,885 L610,880 Q700,868 800,900 L800,1000 Z" fill="url(#rocha)"/>
+  <path d="M0,930 Q80,915 150,935 L215,925 M560,905 Q680,895 800,925" stroke="#8a8676" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M120,1000 L170,940 L230,985 L290,935 L350,1000 Z" fill="#4a483f" opacity="0.7"/>
+  <path d="M470,1000 L540,945 L610,990 L680,940 L740,1000 Z" fill="#4a483f" opacity="0.7"/>
+
+  <!-- Vegetação em primeiro plano -->
+  <g fill="#1d4a25">
+    <path d="M0,1000 L0,860 Q20,820 50,850 Q70,800 100,840 Q125,820 140,870 Q170,860 190,900 Q220,930 240,1000 Z"/>
+    <path d="M800,1000 L800,850 Q780,810 750,845 Q730,795 700,838 Q675,820 660,870 Q630,865 610,905 Q585,935 570,1000 Z"/>
+  </g>
+  <g fill="#2f7a38" opacity="0.9">
+    <circle cx="30" cy="880" r="26"/><circle cx="80" cy="870" r="22"/><circle cx="130" cy="895" r="22"/>
+    <circle cx="770" cy="875" r="26"/><circle cx="715" cy="865" r="22"/><circle cx="660" cy="895" r="20"/>
+  </g>
+  <g fill="#143a1d">
+    <circle cx="50" cy="950" r="34"/><circle cx="130" cy="975" r="30"/>
+    <circle cx="750" cy="950" r="34"/><circle cx="670" cy="975" r="30"/>
+  </g>
+
+  <!-- brilho suave do sol na estátua -->
+  <rect width="800" height="1000" fill="url(#sol)" opacity="0.25"/>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "run_id": "20261204-042326",
+  "data_inicio": "2026-12-04T07:23:26+00:00",
+  "data_fim": "2026-12-04T07:24:12+00:00",
+  "dry_run": false,
+  "prompt": "Use a imagem de referência em anexo como base de composição. Gere um SVG da estátua do Cristo Redentor no topo do Corcovado, vista de baixo e um pouco de lado, com o Cristo em primeiro plano sobre o morro e o céu ao fundo. Ilustração vetorial, formas simples, sem texto. Responda apenas com o código SVG, em um único bloco, com viewBox 0 0 800 800.",
+  "variant_modelos": "short",
+  "rounds": 1,
+  "video_layout": "side-by-side",
+  "referencia_caminho": "references/cristo-referencia.jpg",
+  "referencia_sha256": "8bd44b7774b3ce444596b99b5745eeb6f0bdebff5f4e6484914142dd5ed0ad37",
+  "status": "ok",
+  "motivo_aborto": null,
+  "teto_commandcode_usd": 30.0,
+  "commandcode_gasto_acumulado_usd": 0.083748,
+  "video": "video.mp4",
+  "video_erro": null,
+  "resultados_dir": "results/20261204-042326",
+  "totais_por_fonte": {
+    "Command Code": {
+      "chamadas": 1,
+      "sucessos": 1,
+      "truncados": 0,
+      "erros": 0,
+      "custo_usd": 0.083748
+    }
+  },
+  "custo_total_usd": 0.083748,
+  "chamadas": [
+    {
+      "source": "commandcode",
+      "fonte": "Command Code",
+      "modelo": "claude-opus-5-5",
+      "rodada": 1,
+      "status": "ok",
+      "endpoint": "/messages",
+      "tokens_entrada": 1492,
+      "tokens_saida": 3889,
+      "custo_usd": 0.083748,
+      "origem_custo": "tabela-commandcode",
+      "tempo_s": 36.408,
+      "motivo_parada": "end_turn",
+      "truncada": false,
+      "erro": null,
+      "referencia_enviada": true
+    }
+  ]
+}

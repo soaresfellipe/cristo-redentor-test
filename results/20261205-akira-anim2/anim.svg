@@ -1,0 +1,474 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">
+<style>
+.an{animation-duration:12s;animation-iteration-count:infinite;animation-delay:0s;animation-fill-mode:both;animation-timing-function:ease-in-out;animation-direction:normal}
+.cA{animation-name:kCA}
+.cB{animation-name:kCB}
+.cC{animation-name:kCC}
+.camA{animation-name:kCam;transform-box:view-box;transform-origin:960px 540px;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+.glA{animation-name:kGlA;transform-box:view-box;transform-origin:0px 0px}
+.lid{animation-name:kLid;transform-box:fill-box;transform-origin:50% 0%}
+.liL{animation-name:kLL;transform-box:view-box;transform-origin:960px 180px}
+.liR{animation-name:kLR;transform-box:view-box;transform-origin:960px 180px}
+.dsh{animation-name:kDash;transform-box:view-box;transform-origin:0px 0px}
+.jac{animation-name:kJac;transform-box:fill-box;transform-origin:50% 0%}
+.flL{animation-name:kFlL;transform-box:fill-box;transform-origin:100% 0%}
+.flR{animation-name:kFlR;transform-box:fill-box;transform-origin:0% 0%}
+.hdB{animation-name:kHead;transform-box:view-box;transform-origin:1000px 420px}
+.glB{animation-name:kGlB;transform-box:fill-box;transform-origin:50% 50%}
+.tw1{animation-name:kTw1;transform-box:fill-box;transform-origin:50% 50%}
+.tw2{animation-name:kTw2;transform-box:fill-box;transform-origin:50% 50%}
+.tw3{animation-name:kTw3;transform-box:fill-box;transform-origin:50% 50%}
+.suj{animation-name:kSuj;transform-box:view-box;transform-origin:0px 0px}
+.lean{animation-name:kLean;transform-box:view-box;transform-origin:0px 0px}
+.brt{animation-name:kBreath;transform-box:fill-box;transform-origin:50% 100%}
+.flC{animation-name:kFlC;transform-box:fill-box;transform-origin:0% 50%}
+.tl{animation-name:kTl;transform-box:fill-box;transform-origin:50% 50%}
+.fol{animation-name:kFol;transform-box:view-box;transform-origin:0px 0px}
+.p1{animation-name:kP1;transform-box:view-box;transform-origin:0px 0px}
+.p2{animation-name:kP2;transform-box:view-box;transform-origin:0px 0px}
+.p3{animation-name:kP3;transform-box:view-box;transform-origin:0px 0px}
+.s1{animation-name:kS1;transform-box:fill-box;transform-origin:50% 100%}
+.s2{animation-name:kS2;transform-box:fill-box;transform-origin:50% 100%}
+.s3{animation-name:kS3;transform-box:fill-box;transform-origin:50% 100%}
+.fum{animation-name:kFum;transform-box:fill-box;transform-origin:50% 50%}
+.ras{animation-name:kRas;transform-box:fill-box;transform-origin:50% 50%}
+.spA{animation-name:kSpA;transform-box:view-box;transform-origin:0px 0px}
+.spB{animation-name:kSpB;transform-box:view-box;transform-origin:0px 0px}
+.db1{animation-name:kDb1;transform-box:fill-box;transform-origin:50% 50%}
+.db2{animation-name:kDb2;transform-box:fill-box;transform-origin:50% 50%}
+.db3{animation-name:kDb3;transform-box:fill-box;transform-origin:50% 50%}
+.db4{animation-name:kDb4;transform-box:fill-box;transform-origin:50% 50%}
+
+@keyframes kCA{0%,12.49%{opacity:1}12.5%,100%{opacity:0}}
+@keyframes kCB{0%,12.49%{opacity:0}12.5%,24.99%{opacity:1}25%,100%{opacity:0}}
+@keyframes kCC{0%,24.99%{opacity:0}25%,100%{opacity:1}}
+
+@keyframes kCam{0%{transform:scale(1)}12.5%,100%{transform:scale(1.12)}}
+@keyframes kGlA{0%{transform:translateX(-220px)}12.5%,100%{transform:translateX(720px)}}
+@keyframes kLid{0%,9.17%{transform:scaleY(.01)}9.8%{transform:scaleY(1)}10.4%{transform:scaleY(1)}11.1%,100%{transform:scaleY(.01)}}
+
+@keyframes kLL{0%,12.5%{transform:translate(0px,0px) scale(1)}25%,100%{transform:translate(-780px,80px) scale(1.5)}}
+@keyframes kLR{0%,12.5%{transform:translate(0px,0px) scale(1)}25%,100%{transform:translate(780px,80px) scale(1.5)}}
+@keyframes kDash{0%,12.5%{transform:translate(0px,0px)}25%,100%{transform:translate(0px,880px)}}
+@keyframes kJac{0%,12.5%{transform:scale(1,1)}14.5%{transform:scale(1.03,.99)}16.5%{transform:scale(.99,1.01)}18.5%{transform:scale(1.04,.985)}20.5%{transform:scale(1,1.01)}22.5%{transform:scale(1.03,.99)}25%,100%{transform:scale(1,1)}}
+@keyframes kFlL{0%,12.5%{transform:rotate(0deg)}14%{transform:rotate(10deg)}15.5%{transform:rotate(-6deg)}17%{transform:rotate(12deg)}18.5%{transform:rotate(-4deg)}20%{transform:rotate(10deg)}21.5%{transform:rotate(-6deg)}23%{transform:rotate(12deg)}25%,100%{transform:rotate(0deg)}}
+@keyframes kFlR{0%,12.5%{transform:rotate(0deg)}14%{transform:rotate(-10deg)}15.5%{transform:rotate(6deg)}17%{transform:rotate(-12deg)}18.5%{transform:rotate(4deg)}20%{transform:rotate(-10deg)}21.5%{transform:rotate(6deg)}23%{transform:rotate(-12deg)}25%,100%{transform:rotate(0deg)}}
+@keyframes kHead{0%,12.5%{transform:rotate(-80deg)}18.333%,100%{transform:rotate(0deg)}}
+@keyframes kGlB{0%,17%{transform:scale(.01)}19%{transform:scale(1.3)}21%{transform:scale(.8)}23%{transform:scale(1.2)}25%,100%{transform:scale(1)}}
+
+@keyframes kTw1{0%{opacity:1}18%{opacity:.6}36%{opacity:1}54%{opacity:.7}72%{opacity:1}88%{opacity:.6}100%{opacity:1}}
+@keyframes kTw2{0%{opacity:.7}22%{opacity:1}44%{opacity:.6}66%{opacity:1}84%{opacity:.7}100%{opacity:.7}}
+@keyframes kTw3{0%{opacity:1}30%{opacity:.65}50%{opacity:1}70%{opacity:.6}100%{opacity:1}}
+
+@keyframes kSuj{
+0%,27.5%{transform:translate(1020px,1700px) rotate(-35deg) scale(1.4);animation-timing-function:cubic-bezier(.08,.82,.2,1)}
+50%{transform:translate(950px,760px) rotate(-35deg) scale(.9);animation-timing-function:ease-in-out}
+58.333%,100%{transform:translate(950px,760px) rotate(0deg) scale(.9)}}
+@keyframes kLean{0%,50%{transform:scale(1,.6)}58.333%,100%{transform:scale(1,1)}}
+@keyframes kBreath{0%,58.333%{transform:scale(1,1)}66.667%{transform:scale(1.006,1.018)}75%{transform:scale(1,1)}83.333%{transform:scale(1.006,1.018)}91.667%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes kFlC{0%,27.5%{transform:rotate(0deg)}31%{transform:rotate(-12deg)}35%{transform:rotate(8deg)}39%{transform:rotate(-12deg)}43%{transform:rotate(6deg)}47%{transform:rotate(-10deg)}50%{transform:rotate(4deg)}58.333%,100%{transform:rotate(0deg)}}
+@keyframes kTl{0%,50%{opacity:1}58.333%,100%{opacity:0}}
+@keyframes kFol{
+0%,27.5%{transform:translate(1215px,1563px);animation-timing-function:cubic-bezier(.08,.82,.2,1)}
+50%{transform:translate(1075px,672px);animation-timing-function:ease-in-out}
+58.333%,100%{transform:translate(1103px,760px)}}
+@keyframes kRas{0%,27.5%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.08,.82,.2,1)}50%,100%{stroke-dashoffset:0}}
+
+@keyframes kP1{0%,27.5%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{transform:translate(150px,120px)}75%{transform:translate(165px,60px)}100%{transform:translate(150px,0px)}}
+@keyframes kP2{0%,34.167%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{transform:translate(70px,55px)}75%{transform:translate(85px,0px)}100%{transform:translate(70px,-60px)}}
+@keyframes kP3{0%,40.833%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{transform:translate(60px,10px)}75%{transform:translate(75px,-50px)}100%{transform:translate(60px,-110px)}}
+@keyframes kS1{0%,27.4%{transform:scale(.001,.001) rotate(0deg)}27.5%{transform:scale(.35,.35) rotate(0deg)}38%{transform:scale(.95,.8) rotate(0deg)}50%{transform:scale(1.15,.8) rotate(0deg)}62.5%{transform:scale(1.2,.95) rotate(3deg)}75%{transform:scale(1.25,1.08) rotate(-3deg)}87.5%{transform:scale(1.3,1.2) rotate(3deg)}100%{transform:scale(1.35,1.3) rotate(0deg)}}
+@keyframes kS2{0%,34.1%{transform:scale(.001,.001) rotate(0deg)}34.167%{transform:scale(.3,.3) rotate(0deg)}44%{transform:scale(.9,.78) rotate(0deg)}50%{transform:scale(1.05,.8) rotate(0deg)}62.5%{transform:scale(1.1,.95) rotate(-3deg)}75%{transform:scale(1.15,1.08) rotate(3deg)}87.5%{transform:scale(1.2,1.2) rotate(-3deg)}100%{transform:scale(1.25,1.3) rotate(0deg)}}
+@keyframes kS3{0%,40.8%{transform:scale(.001,.001) rotate(0deg)}40.833%{transform:scale(.3,.3) rotate(0deg)}46%{transform:scale(.85,.75) rotate(0deg)}50%{transform:scale(1,.8) rotate(0deg)}62.5%{transform:scale(1.05,.95) rotate(3deg)}75%{transform:scale(1.1,1.08) rotate(-3deg)}87.5%{transform:scale(1.15,1.2) rotate(3deg)}100%{transform:scale(1.2,1.3) rotate(0deg)}}
+@keyframes kFum{0%,75%{opacity:1}100%{opacity:0}}
+
+@keyframes kSpA{0%,27.4%{opacity:0;transform:scale(.3)}27.5%{opacity:1;transform:scale(1)}29.5%{opacity:.35;transform:scale(.7)}31.5%{opacity:1;transform:scale(1.15)}33.5%{opacity:.4;transform:scale(.75)}35.5%{opacity:1;transform:scale(1.1)}37.5%{opacity:.45;transform:scale(.8)}39.5%{opacity:1;transform:scale(1.15)}41.5%{opacity:.4;transform:scale(.75)}43.5%{opacity:1;transform:scale(1.05)}45.5%{opacity:.45;transform:scale(.8)}47.5%{opacity:1;transform:scale(1)}50%{opacity:.9;transform:scale(.85)}52%{opacity:0;transform:scale(.5)}54%{opacity:.6;transform:scale(.55)}55.5%{opacity:0;transform:scale(.4)}57%{opacity:.35;transform:scale(.4)}58.333%,100%{opacity:0;transform:scale(.2)}}
+@keyframes kSpB{0%,27.4%{opacity:0;transform:scale(.3)}27.5%{opacity:.5;transform:scale(.8)}28.5%{opacity:1;transform:scale(1.1)}30.5%{opacity:.3;transform:scale(.7)}32.5%{opacity:1;transform:scale(1.2)}34.5%{opacity:.35;transform:scale(.7)}36.5%{opacity:1;transform:scale(1.1)}38.5%{opacity:.4;transform:scale(.75)}40.5%{opacity:1;transform:scale(1.1)}42.5%{opacity:.35;transform:scale(.7)}44.5%{opacity:1;transform:scale(1.1)}46.5%{opacity:.4;transform:scale(.75)}48.5%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.8)}51%{opacity:0;transform:scale(.4)}53%{opacity:.5;transform:scale(.5)}54.5%{opacity:0;transform:scale(.35)}56%{opacity:.3;transform:scale(.4)}57%,100%{opacity:0;transform:scale(.3)}}
+
+@keyframes kDb1{0%,27.5%{opacity:0;transform:translate(0px,0px) rotate(0deg)}27.6%{opacity:1;transform:translate(0px,0px) rotate(0deg)}33%{opacity:1;transform:translate(170px,-160px) rotate(220deg)}38.3%{opacity:1;transform:translate(260px,60px) rotate(420deg)}38.4%{opacity:0;transform:translate(0px,0px) rotate(0deg)}38.5%{opacity:1;transform:translate(0px,0px) rotate(0deg)}44%{opacity:1;transform:translate(120px,-190px) rotate(-200deg)}49.5%{opacity:1;transform:translate(200px,40px) rotate(-380deg)}49.6%{opacity:0;transform:translate(0px,0px) rotate(0deg)}49.7%{opacity:1;transform:translate(0px,0px) rotate(0deg)}54%{opacity:1;transform:translate(90px,-90px) rotate(180deg)}58.3%{opacity:1;transform:translate(140px,50px) rotate(330deg)}58.4%,100%{opacity:0;transform:translate(140px,50px) rotate(330deg)}}
+@keyframes kDb2{0%,27.5%{opacity:0;transform:translate(0px,0px) rotate(0deg)}27.6%{opacity:1;transform:translate(0px,0px) rotate(0deg)}31.5%{opacity:1;transform:translate(-60px,-170px) rotate(-180deg)}36%{opacity:1;transform:translate(-110px,30px) rotate(-360deg)}36.1%{opacity:0;transform:translate(0px,0px) rotate(0deg)}36.2%{opacity:1;transform:translate(0px,0px) rotate(0deg)}40.5%{opacity:1;transform:translate(80px,-200px) rotate(200deg)}45%{opacity:1;transform:translate(150px,20px) rotate(400deg)}45.1%{opacity:0;transform:translate(0px,0px) rotate(0deg)}45.2%{opacity:1;transform:translate(0px,0px) rotate(0deg)}49%{opacity:1;transform:translate(40px,-120px) rotate(-150deg)}53%{opacity:1;transform:translate(70px,40px) rotate(-300deg)}53.1%,100%{opacity:0;transform:translate(70px,40px) rotate(-300deg)}}
+@keyframes kDb3{0%,28.5%{opacity:0;transform:translate(0px,0px) rotate(0deg)}28.6%{opacity:1;transform:translate(0px,0px) rotate(0deg)}34%{opacity:1;transform:translate(240px,-110px) rotate(260deg)}39%{opacity:1;transform:translate(330px,90px) rotate(500deg)}39.1%{opacity:0;transform:translate(0px,0px) rotate(0deg)}39.2%{opacity:1;transform:translate(0px,0px) rotate(0deg)}45%{opacity:1;transform:translate(200px,-140px) rotate(-240deg)}50.5%{opacity:1;transform:translate(280px,70px) rotate(-460deg)}50.6%{opacity:0;transform:translate(0px,0px) rotate(0deg)}50.7%{opacity:1;transform:translate(0px,0px) rotate(0deg)}54.5%{opacity:1;transform:translate(110px,-60px) rotate(150deg)}57.5%{opacity:1;transform:translate(160px,40px) rotate(280deg)}57.6%,100%{opacity:0;transform:translate(160px,40px) rotate(280deg)}}
+@keyframes kDb4{0%,29.5%{opacity:0;transform:translate(0px,0px) rotate(0deg)}29.6%{opacity:1;transform:translate(0px,0px) rotate(0deg)}35%{opacity:1;transform:translate(60px,-230px) rotate(-260deg)}41%{opacity:1;transform:translate(110px,40px) rotate(-480deg)}41.1%{opacity:0;transform:translate(0px,0px) rotate(0deg)}41.2%{opacity:1;transform:translate(0px,0px) rotate(0deg)}46%{opacity:1;transform:translate(-80px,-150px) rotate(220deg)}51%{opacity:1;transform:translate(-130px,50px) rotate(420deg)}51.1%{opacity:0;transform:translate(0px,0px) rotate(0deg)}51.2%{opacity:1;transform:translate(0px,0px) rotate(0deg)}55%{opacity:1;transform:translate(60px,-80px) rotate(-160deg)}58%{opacity:1;transform:translate(100px,30px) rotate(-300deg)}58.1%,100%{opacity:0;transform:translate(100px,30px) rotate(-300deg)}}
+</style>
+
+<defs>
+  <clipPath id="visorClipA"><polygon points="540,330 1020,350 1045,600 580,640"/></clipPath>
+  <clipPath id="roadClipB"><rect x="0" y="300" width="1920" height="780"/></clipPath>
+  <pattern id="wY" width="30" height="40" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="12" height="18" fill="#ffd45e"/></pattern>
+  <pattern id="wC" width="26" height="34" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="10" height="14" fill="#6fe0ff"/></pattern>
+  <pattern id="wP" width="34" height="30" patternUnits="userSpaceOnUse"><rect x="8" y="6" width="16" height="10" fill="#ff7ac8"/></pattern>
+
+  <g id="plume">
+    <g fill="#0a0818" stroke="#0a0818" stroke-width="22">
+      <circle cx="-85" cy="-62" r="62"/><circle cx="5" cy="-78" r="78"/><circle cx="92" cy="-58" r="56"/>
+      <circle cx="-38" cy="-160" r="66"/><circle cx="52" cy="-168" r="58"/><circle cx="2" cy="-232" r="48"/>
+    </g>
+    <g fill="#8d7cc9">
+      <circle cx="-85" cy="-62" r="62"/><circle cx="5" cy="-78" r="78"/><circle cx="92" cy="-58" r="56"/>
+      <circle cx="-38" cy="-160" r="66"/><circle cx="52" cy="-168" r="58"/><circle cx="2" cy="-232" r="48"/>
+    </g>
+    <g fill="#c7baf0">
+      <circle cx="-78" cy="-69" r="50"/><circle cx="12" cy="-85" r="66"/><circle cx="99" cy="-65" r="44"/>
+      <circle cx="-31" cy="-167" r="54"/><circle cx="59" cy="-175" r="46"/><circle cx="9" cy="-239" r="36"/>
+    </g>
+    <g fill="#fbfaff">
+      <circle cx="-71" cy="-76" r="36"/><circle cx="19" cy="-92" r="52"/><circle cx="106" cy="-72" r="30"/>
+      <circle cx="-24" cy="-174" r="40"/><circle cx="66" cy="-182" r="32"/><circle cx="16" cy="-246" r="22"/>
+    </g>
+  </g>
+
+  <g id="wheel">
+    <circle r="104" fill="none" stroke="#0a0812" stroke-width="28"/>
+    <path d="M-90,-52 A104,104 0 0 1 52,-90" fill="none" stroke="#3a3468" stroke-width="6"/>
+    <path d="M0,-80 L0,80 M-80,0 L80,0 M-57,-57 L57,57 M-57,57 L57,-57" stroke="#9c94c8" stroke-width="3"/>
+    <circle r="86" fill="none" stroke="#0a0812" stroke-width="14"/>
+    <circle r="86" fill="none" stroke="#f3f1ff" stroke-width="7"/>
+    <path d="M-86,0 A86,86 0 0 0 0,86" fill="none" stroke="#a99fd6" stroke-width="5"/>
+    <circle r="14" fill="#f3f1ff" stroke="#0a0812" stroke-width="5"/>
+  </g>
+
+  <path id="frmD" d="M170,-117 L10,-110 L70,-270 Z M70,-270 L-128,-292 M10,-110 L-140,-245 M-128,-292 L-142,-240 Q-160,-180 -180,-117"/>
+</defs>
+
+<!-- ================= CENA A ================= -->
+<g id="cena-a" class="an cA">
+  <rect x="0" y="0" width="1920" height="1080" fill="#06050d"/>
+  <g class="an camA">
+    <rect x="-100" y="-100" width="2120" height="1280" fill="#06050d"/>
+    <polygon points="1100,0 1920,0 1920,300" fill="#0d0b1f"/>
+    <polygon points="1300,1080 1920,760 1920,1080" fill="#0b0a1c"/>
+    <!-- gola do casaco -->
+    <path d="M60,1080 C180,940 430,890 720,950 L790,1080 Z" fill="#e3102a" stroke="#050308" stroke-width="12"/>
+    <path d="M60,1080 C180,960 360,925 520,935 C380,960 260,1010 200,1080 Z" fill="#8e0616"/>
+    <path d="M520,925 C600,925 670,935 720,950 L735,985 C660,960 590,950 520,948 Z" fill="#ff5a6a"/>
+    <!-- cabeça -->
+    <path d="M150,1000 C120,700 220,260 560,170 C760,120 930,220 980,380 L1000,520 C960,640 900,760 860,1000 Z" fill="#f7f6ff" stroke="#050308" stroke-width="12"/>
+    <path d="M156,1000 C126,700 226,262 556,176 C420,262 330,520 360,1000 Z" fill="#c2b9e6"/>
+    <path d="M160,1000 C150,800 186,560 266,420 C236,620 256,860 266,1000 Z" fill="#8a80b8"/>
+    <path d="M880,700 C860,800 840,900 830,1000 L860,1000 C880,860 900,760 930,690 Z" fill="#c2b9e6"/>
+    <!-- bico superior -->
+    <path d="M930,370 C1200,380 1600,420 1980,470 L1980,540 C1600,530 1250,530 990,520 Z" fill="#ff8a1c" stroke="#050308" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M960,385 C1250,395 1600,432 1980,478 L1980,492 C1600,450 1250,412 965,400 Z" fill="#ffd25a"/>
+    <path d="M992,508 C1250,518 1600,520 1980,528 L1980,540 C1600,530 1250,530 990,520 Z" fill="#c9500e"/>
+    <!-- bolsa (bico inferior) -->
+    <path d="M990,520 C1250,530 1600,535 1980,545 L1980,600 C1700,640 1400,760 1100,790 C990,800 920,740 900,680 Z" fill="#f7a35a" stroke="#050308" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M920,700 C960,760 1030,790 1100,790 C1400,760 1700,640 1980,600 L1980,620 C1700,670 1400,735 1120,760 C1040,765 970,740 920,700 Z" fill="#d9773a"/>
+    <path d="M995,522 C1250,532 1600,537 1980,547" fill="none" stroke="#050308" stroke-width="8"/>
+    <!-- pele ao redor do olho -->
+    <circle cx="760" cy="440" r="96" fill="#ffb08a" stroke="#050308" stroke-width="10"/>
+    <path d="M664,440 A96,96 0 0 0 760,536 L760,516 A76,76 0 0 1 684,440 Z" fill="#e07d5a"/>
+    <!-- olho -->
+    <circle cx="760" cy="440" r="72" fill="#e4102a" stroke="#050308" stroke-width="10"/>
+    <path d="M690,450 A70,70 0 0 0 830,450 A70,50 0 0 1 690,450 Z" fill="#9a0818"/>
+    <circle cx="776" cy="440" r="32" fill="#050308"/>
+    <circle cx="742" cy="412" r="18" fill="#ffffff"/>
+    <circle cx="792" cy="468" r="7" fill="#ffffff"/>
+    <!-- pálpebra (piscada) -->
+    <ellipse class="an lid" cx="760" cy="440" rx="98" ry="98" fill="#f7f6ff" stroke="#050308" stroke-width="10"/>
+    <!-- franja de penas pretas -->
+    <path d="M300,330 C360,170 620,110 820,160 C900,180 950,230 960,290 L915,270 L930,345 L870,290 L865,360 L815,300 L790,345 L760,295 L720,340 L700,285 L650,320 L640,270 L580,300 L560,250 L480,290 L470,245 L380,300 Z" fill="#0b0a14" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M420,230 C520,170 650,150 760,175 M560,215 C640,195 720,200 800,225" fill="none" stroke="#3a3f8a" stroke-width="8" stroke-linecap="round"/>
+    <!-- alça e viseira -->
+    <path d="M545,350 C450,360 340,390 230,440" fill="none" stroke="#050308" stroke-width="46" stroke-linecap="round"/>
+    <path d="M545,350 C450,360 340,390 230,440" fill="none" stroke="#c40d26" stroke-width="30" stroke-linecap="round"/>
+    <polygon points="540,330 1020,350 1045,600 580,640" fill="#ff1f3d" opacity="0.45"/>
+    <polygon points="540,330 1020,350 1022,380 545,362" fill="#c40d26"/>
+    <g clip-path="url(#visorClipA)">
+      <g class="an glA">
+        <polygon points="520,300 610,300 530,660 440,660" fill="#ffffff"/>
+        <polygon points="640,300 670,300 590,660 560,660" fill="#ffffff"/>
+      </g>
+    </g>
+    <polygon points="540,330 1020,350 1045,600 580,640" fill="none" stroke="#050308" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+</g>
+
+<!-- ================= CENA B ================= -->
+<g id="cena-b" class="an cB">
+  <rect x="0" y="0" width="1920" height="1080" fill="#16173c"/>
+  <rect x="0" y="0" width="1920" height="300" fill="#0b0a24"/>
+  <g fill="#121040" stroke="#050308" stroke-width="5">
+    <rect x="80" y="150" width="160" height="150"/><rect x="300" y="110" width="120" height="190"/>
+    <rect x="1500" y="130" width="150" height="170"/><rect x="1700" y="90" width="130" height="210"/>
+  </g>
+  <g class="an liL">
+    <circle cx="780" cy="140" r="40" fill="#2f55d8"/><circle cx="785" cy="135" r="24" fill="#7fa8ff"/><circle cx="790" cy="130" r="8" fill="#ffffff"/>
+    <circle cx="620" cy="90" r="55" fill="#2a3fb0"/><circle cx="626" cy="84" r="34" fill="#5c86f0"/><circle cx="632" cy="78" r="10" fill="#dfe8ff"/>
+    <circle cx="840" cy="230" r="30" fill="#2f55d8"/><circle cx="844" cy="226" r="17" fill="#8fb8ff"/>
+    <circle cx="700" cy="250" r="45" fill="#2a3fb0"/><circle cx="705" cy="244" r="27" fill="#6d96ff"/><circle cx="710" cy="238" r="8" fill="#ffffff"/>
+    <circle cx="560" cy="180" r="35" fill="#3a2fa8"/><circle cx="564" cy="176" r="20" fill="#8a7cff"/>
+  </g>
+  <g class="an liR">
+    <circle cx="1140" cy="150" r="45" fill="#2f55d8"/><circle cx="1145" cy="144" r="27" fill="#7fa8ff"/><circle cx="1150" cy="138" r="9" fill="#ffffff"/>
+    <circle cx="1290" cy="90" r="55" fill="#2a3fb0"/><circle cx="1296" cy="84" r="34" fill="#5c86f0"/><circle cx="1302" cy="78" r="10" fill="#dfe8ff"/>
+    <circle cx="1080" cy="240" r="30" fill="#2f55d8"/><circle cx="1084" cy="236" r="17" fill="#8fb8ff"/>
+    <circle cx="1230" cy="250" r="40" fill="#2a3fb0"/><circle cx="1235" cy="244" r="24" fill="#6d96ff"/><circle cx="1240" cy="238" r="8" fill="#ffffff"/>
+    <circle cx="1380" cy="190" r="35" fill="#3a2fa8"/><circle cx="1384" cy="186" r="20" fill="#8a7cff"/>
+  </g>
+  <polygon points="400,300 1520,300 1920,1080 0,1080" fill="#1d1f4d"/>
+  <polygon points="400,300 600,300 300,1080 0,1080" fill="#23255a"/>
+  <g clip-path="url(#roadClipB)">
+    <g class="an dsh" fill="#d8d6ff" stroke="#050308" stroke-width="4">
+      <rect x="640" y="-880" width="26" height="110"/><rect x="640" y="-660" width="26" height="110"/><rect x="640" y="-440" width="26" height="110"/><rect x="640" y="-220" width="26" height="110"/><rect x="640" y="0" width="26" height="110"/><rect x="640" y="220" width="26" height="110"/><rect x="640" y="440" width="26" height="110"/><rect x="640" y="660" width="26" height="110"/><rect x="640" y="880" width="26" height="110"/>
+      <rect x="1254" y="-880" width="26" height="110"/><rect x="1254" y="-660" width="26" height="110"/><rect x="1254" y="-440" width="26" height="110"/><rect x="1254" y="-220" width="26" height="110"/><rect x="1254" y="0" width="26" height="110"/><rect x="1254" y="220" width="26" height="110"/><rect x="1254" y="440" width="26" height="110"/><rect x="1254" y="660" width="26" height="110"/><rect x="1254" y="880" width="26" height="110"/>
+    </g>
+  </g>
+  <!-- farol à frente -->
+  <polygon points="930,300 990,300 1260,0 660,0" fill="#dbe6ff" opacity="0.22"/>
+  <polygon points="960,230 975,280 1030,290 975,300 960,350 945,300 890,290 945,280" fill="#ffffff" stroke="#050308" stroke-width="5"/>
+  <!-- guidão -->
+  <path d="M960,330 L960,390" stroke="#050308" stroke-width="22"/>
+  <path d="M760,330 L1160,330" stroke="#050308" stroke-width="24" stroke-linecap="round"/>
+  <path d="M760,330 L1160,330" stroke="#f4f2ff" stroke-width="12" stroke-linecap="round"/>
+  <!-- roda traseira e quadro -->
+  <path d="M960,900 L915,760 M960,900 L1005,760" stroke="#050308" stroke-width="24" stroke-linecap="round"/>
+  <path d="M960,900 L915,760 M960,900 L1005,760" stroke="#f4f2ff" stroke-width="12" stroke-linecap="round"/>
+  <rect x="935" y="830" width="50" height="280" rx="25" fill="#0a0812" stroke="#050308" stroke-width="6"/>
+  <rect x="950" y="850" width="8" height="220" rx="4" fill="#3a3468"/>
+  <path d="M925,860 C925,820 995,820 995,860" fill="none" stroke="#050308" stroke-width="18"/>
+  <path d="M925,860 C925,820 995,820 995,860" fill="none" stroke="#f4f2ff" stroke-width="9"/>
+  <circle cx="960" cy="812" r="34" fill="#ff2040" opacity="0.5"/>
+  <rect x="938" y="800" width="44" height="24" fill="#ff2040" stroke="#050308" stroke-width="5"/>
+  <rect x="946" y="805" width="14" height="8" fill="#ffd0d8"/>
+  <!-- pernas e pés -->
+  <path d="M900,850 L850,945 M1020,850 L1085,935" stroke="#050308" stroke-width="30" stroke-linecap="round"/>
+  <path d="M900,850 L850,945 M1020,850 L1085,935" stroke="#ff8a1c" stroke-width="18" stroke-linecap="round"/>
+  <polygon points="815,935 880,930 870,970 820,975" fill="#ff8a1c" stroke="#050308" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="1055,925 1120,925 1118,962 1062,965" fill="#ff8a1c" stroke="#050308" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="915,860 960,935 1005,860" fill="#f7f6ff" stroke="#050308" stroke-width="6"/>
+  <!-- casaco -->
+  <g class="an jac">
+    <path class="an flL" d="M748,850 L650,930 L712,925 L668,990 L808,880 Z" fill="#e3102a" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+    <path class="an flR" d="M1172,850 L1270,930 L1208,925 L1252,990 L1112,880 Z" fill="#c40d26" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M700,520 C690,420 800,380 960,380 C1120,380 1230,420 1220,520 C1250,650 1240,780 1180,860 C1060,900 860,900 740,860 C680,780 670,650 700,520 Z" fill="#e3102a"/>
+    <path d="M700,520 C670,650 680,780 740,860 C860,900 1060,900 1180,860 C1100,870 900,860 800,820 C740,740 730,620 760,470 Z" fill="#8e0616"/>
+    <path d="M1060,410 C1150,420 1210,460 1210,520 C1180,480 1120,450 1050,440 Z" fill="#ff5a6a"/>
+    <path d="M860,400 C900,392 940,390 980,392 C930,404 890,410 850,420 Z" fill="#ff5a6a"/>
+    <path d="M800,600 C860,640 900,630 940,600 M1040,640 C1080,670 1120,665 1150,630 M880,760 C920,790 980,790 1020,760" fill="none" stroke="#050308" stroke-width="6" stroke-linecap="round"/>
+    <path d="M700,520 C690,420 800,380 960,380 C1120,380 1230,420 1220,520 C1250,650 1240,780 1180,860 C1060,900 860,900 740,860 C680,780 670,650 700,520 Z" fill="none" stroke="#050308" stroke-width="12"/>
+  </g>
+  <!-- mangas -->
+  <path d="M735,500 C700,440 700,380 725,335 L795,335 C780,390 785,440 810,480 Z" fill="#e3102a" stroke="#050308" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M735,500 C708,450 706,400 722,350 L740,350 C735,400 745,450 770,490 Z" fill="#8e0616"/>
+  <path d="M1185,500 C1220,440 1220,380 1195,335 L1125,335 C1140,390 1135,440 1110,480 Z" fill="#e3102a" stroke="#050308" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M1150,340 C1170,390 1172,440 1160,480 L1180,488 C1205,440 1206,390 1190,345 Z" fill="#ff5a6a"/>
+  <ellipse cx="760" cy="325" rx="34" ry="22" fill="#f7f6ff" stroke="#050308" stroke-width="7"/>
+  <ellipse cx="1160" cy="325" rx="34" ry="22" fill="#f7f6ff" stroke="#050308" stroke-width="7"/>
+  <!-- cabeça virando -->
+  <g class="an hdB">
+    <path d="M985,440 C1000,380 1060,345 1120,350" fill="none" stroke="#050308" stroke-width="96" stroke-linecap="round"/>
+    <path d="M985,440 C1000,380 1060,345 1120,350" fill="none" stroke="#f7f6ff" stroke-width="76" stroke-linecap="round"/>
+    <path d="M960,440 C970,400 1000,380 1030,372 C1010,395 1000,420 1000,445 Z" fill="#c2b9e6"/>
+    <circle cx="1150" cy="345" r="70" fill="#f7f6ff" stroke="#050308" stroke-width="10"/>
+    <path d="M1085,365 C1100,405 1150,420 1195,400 C1160,408 1120,398 1100,360 Z" fill="#c2b9e6"/>
+    <path d="M1195,315 C1320,330 1460,360 1590,400 C1600,410 1592,420 1580,418 L1200,370 Z" fill="#ff8a1c" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M1210,325 C1330,340 1460,368 1580,404" fill="none" stroke="#ffd25a" stroke-width="5"/>
+    <path d="M1200,370 L1580,418 C1480,440 1330,450 1250,430 C1215,420 1198,395 1200,370 Z" fill="#f7a35a" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M1230,420 C1300,438 1420,436 1520,425 C1430,445 1310,448 1250,432 Z" fill="#d9773a"/>
+    <circle cx="1150" cy="335" r="30" fill="#e4102a" stroke="#050308" stroke-width="6"/>
+    <circle cx="1150" cy="335" r="13" fill="#050308"/>
+    <circle cx="1141" cy="326" r="7" fill="#ffffff"/>
+    <circle cx="1158" cy="344" r="3" fill="#ffffff"/>
+    <path d="M1085,320 C1090,270 1150,250 1210,285 L1195,300 L1200,325 L1175,300 L1168,330 L1150,302 L1135,332 L1125,300 L1105,330 Z" fill="#0b0a14" stroke="#050308" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="1100,305 1225,300 1240,375 1105,380" fill="#ff1f3d" opacity="0.45"/>
+    <polygon points="1120,310 1145,309 1125,374 1110,375" fill="#ffffff"/>
+    <polygon points="1100,305 1225,300 1240,375 1105,380" fill="none" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+    <polygon class="an glB" points="1215,290 1222,305 1238,312 1222,319 1215,334 1208,319 1192,312 1208,305" fill="#ffffff" stroke="#050308" stroke-width="3"/>
+  </g>
+  <path d="M890,420 C930,385 1070,385 1110,420 L1095,460 C1050,435 950,435 905,460 Z" fill="#c40d26" stroke="#050308" stroke-width="8" stroke-linejoin="round"/>
+</g>
+
+<!-- ================= CENA C ================= -->
+<g id="cena-c" class="an cC">
+  <g id="fundo">
+    <rect x="0" y="0" width="1920" height="1080" fill="#0c0a26"/>
+    <rect x="0" y="0" width="1920" height="140" fill="#090720"/>
+    <rect x="0" y="250" width="1920" height="90" fill="#2b1a5e"/>
+    <rect x="0" y="300" width="1920" height="40" fill="#3d2378"/>
+    <g fill="#e8e4ff"><circle cx="420" cy="40" r="2.5"/><circle cx="1520" cy="60" r="2.5"/><circle cx="1680" cy="30" r="2"/><circle cx="250" cy="90" r="2"/></g>
+    <!-- skyline -->
+    <g stroke="#050308" stroke-width="6">
+      <rect x="560" y="60" width="150" height="320" fill="#1d1a4c"/>
+      <rect x="700" y="10" width="130" height="370" fill="#241d5c"/>
+      <rect x="820" y="90" width="110" height="290" fill="#2e2470"/>
+      <rect x="920" y="40" width="90" height="340" fill="#1b1848"/>
+      <rect x="1000" y="0" width="140" height="380" fill="#2a2266"/>
+      <rect x="1130" y="70" width="120" height="310" fill="#201b52"/>
+      <rect x="1240" y="20" width="150" height="360" fill="#262062"/>
+    </g>
+    <g fill="#3b2f86">
+      <rect x="563" y="63" width="14" height="314"/><rect x="703" y="13" width="14" height="364"/><rect x="1003" y="3" width="16" height="374"/><rect x="1243" y="23" width="16" height="354"/>
+    </g>
+    <rect class="an tw1" x="580" y="80" width="118" height="220" fill="url(#wY)"/>
+    <rect class="an tw2" x="720" y="30" width="98" height="250" fill="url(#wC)"/>
+    <rect class="an tw3" x="832" y="110" width="86" height="180" fill="url(#wP)"/>
+    <rect class="an tw2" x="932" y="60" width="66" height="240" fill="url(#wY)"/>
+    <rect class="an tw1" x="1022" y="20" width="106" height="260" fill="url(#wC)"/>
+    <rect class="an tw3" x="1142" y="90" width="96" height="200" fill="url(#wY)"/>
+    <rect class="an tw1" x="1262" y="40" width="116" height="250" fill="url(#wP)"/>
+    <circle class="an tw2" cx="765" cy="10" r="7" fill="#ff2040" stroke="#050308" stroke-width="3"/>
+    <circle class="an tw3" cx="1070" cy="4" r="7" fill="#ff2040" stroke="#050308" stroke-width="3"/>
+    <!-- paredes laterais em perspectiva -->
+    <polygon points="0,0 880,250 880,340 0,640" fill="#15123f" stroke="#050308" stroke-width="6"/>
+    <polygon points="1920,0 1040,250 1040,340 1920,640" fill="#1a1548" stroke="#050308" stroke-width="6"/>
+    <polygon points="0,0 880,250 880,262 0,40" fill="#2a2266"/>
+    <polygon points="1920,0 1040,250 1040,262 1920,40" fill="#2a2266"/>
+    <g fill="none" stroke-dasharray="44 28">
+      <path class="an tw1" d="M0,80 L880,261" stroke="#6fe0ff" stroke-width="16"/>
+      <path class="an tw2" d="M0,180 L880,275" stroke="#ffd45e" stroke-width="16"/>
+      <path class="an tw3" d="M0,280 L880,289" stroke="#6fe0ff" stroke-width="14"/>
+      <path class="an tw1" d="M0,380 L880,303" stroke="#ff7ac8" stroke-width="14"/>
+      <path class="an tw2" d="M0,480 L880,318" stroke="#ffd45e" stroke-width="12"/>
+      <path class="an tw2" d="M1920,80 L1040,261" stroke="#ffd45e" stroke-width="16"/>
+      <path class="an tw3" d="M1920,180 L1040,275" stroke="#6fe0ff" stroke-width="16"/>
+      <path class="an tw1" d="M1920,280 L1040,289" stroke="#ff7ac8" stroke-width="14"/>
+      <path class="an tw2" d="M1920,380 L1040,303" stroke="#6fe0ff" stroke-width="14"/>
+      <path class="an tw3" d="M1920,480 L1040,318" stroke="#ffd45e" stroke-width="12"/>
+    </g>
+    <polygon class="an tw2" points="300,180 360,197 360,330 300,320" fill="#ff3d8f" stroke="#050308" stroke-width="6"/>
+    <polygon class="an tw3" points="1560,200 1620,183 1620,300 1560,315" fill="#39e6ff" stroke="#050308" stroke-width="6"/>
+    <!-- calçadas e avenida -->
+    <polygon points="0,640 880,340 930,330 0,862" fill="#2a1f5c" stroke="#050308" stroke-width="5"/>
+    <polygon points="1920,640 1040,340 990,330 1920,862" fill="#2a1f5c" stroke="#050308" stroke-width="5"/>
+    <polygon points="930,330 990,330 2300,1080 -380,1080" fill="#1c1e50"/>
+    <polygon points="270,710 1650,710 2300,1080 -380,1080" fill="#20225a"/>
+    <polygon points="940,330 948,330 500,1080 250,1080" fill="#272a68"/>
+    <polygon points="938,330 942,330 80,1080 20,1080" fill="#d8d6ff"/>
+    <polygon points="978,330 982,330 1900,1080 1840,1080" fill="#d8d6ff"/>
+    <g fill="#e6e4ff" stroke="#050308" stroke-width="3">
+      <polygon points="939,980 981,980 984,1080 936,1080"/>
+      <polygon points="944.2,800 975.8,800 977.5,860 942.5,860"/>
+      <polygon points="947.7,680 972.3,680 973.3,715 946.7,715"/>
+      <polygon points="950.4,590 969.6,590 970.3,612 949.7,612"/>
+      <polygon points="952.4,520 967.6,520 968,534 952,534"/>
+      <polygon points="953.9,470 966.1,470 966.3,479 953.7,479"/>
+      <polygon points="955,432 965,432 965.2,438 954.8,438"/>
+    </g>
+    <!-- postes -->
+    <g stroke="#050308">
+      <path d="M420,612 L420,380" stroke-width="12"/><path d="M420,612 L420,380" stroke="#4a3f8f" stroke-width="5"/>
+      <path d="M700,458 L700,330" stroke-width="9"/><path d="M700,458 L700,330" stroke="#4a3f8f" stroke-width="4"/>
+      <path d="M1500,612 L1500,380" stroke-width="12"/><path d="M1500,612 L1500,380" stroke="#4a3f8f" stroke-width="5"/>
+      <path d="M1220,458 L1220,330" stroke-width="9"/><path d="M1220,458 L1220,330" stroke="#4a3f8f" stroke-width="4"/>
+    </g>
+    <g class="an tw1"><circle cx="420" cy="380" r="30" fill="#5a4bc8"/><circle cx="420" cy="380" r="15" fill="#fffbe0" stroke="#050308" stroke-width="5"/></g>
+    <g class="an tw3"><circle cx="700" cy="330" r="20" fill="#5a4bc8"/><circle cx="700" cy="330" r="10" fill="#fffbe0" stroke="#050308" stroke-width="4"/></g>
+    <g class="an tw2"><circle cx="1500" cy="380" r="30" fill="#5a4bc8"/><circle cx="1500" cy="380" r="15" fill="#fffbe0" stroke="#050308" stroke-width="5"/></g>
+    <g class="an tw1"><circle cx="1220" cy="330" r="20" fill="#5a4bc8"/><circle cx="1220" cy="330" r="10" fill="#fffbe0" stroke="#050308" stroke-width="4"/></g>
+  </g>
+
+  <g id="rastro">
+    <path class="an ras" d="M1215,1563 L1075,672" pathLength="1" stroke-dasharray="1 2" fill="none" stroke="#0a0818" stroke-width="40"/>
+    <path class="an ras" d="M1215,1563 L1075,672" pathLength="1" stroke-dasharray="1 2" fill="none" stroke="#f4f2ff" stroke-width="28"/>
+    <path class="an ras" d="M1215,1563 L1075,672" pathLength="1" stroke-dasharray="1 2" fill="none" stroke="#b8b0e0" stroke-width="8"/>
+  </g>
+
+  <g id="fumaca">
+    <g class="an fum">
+      <g class="an fol">
+        <g class="an p1"><g class="an s1"><use href="#plume" xlink:href="#plume"/></g></g>
+        <g class="an p2"><g class="an s2"><g transform="scale(-1,1)"><use href="#plume" xlink:href="#plume"/></g></g></g>
+        <g class="an p3"><g class="an s3"><use href="#plume" xlink:href="#plume"/></g></g>
+      </g>
+    </g>
+  </g>
+
+  <g id="sujeito" class="an suj">
+    <g class="an lean">
+      <g id="bicicleta">
+        <use href="#wheel" xlink:href="#wheel" transform="translate(170,-117)"/>
+        <use href="#wheel" xlink:href="#wheel" transform="translate(-180,-117)"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#frmD" xlink:href="#frmD" stroke="#0a0812" stroke-width="24"/>
+          <use href="#frmD" xlink:href="#frmD" stroke="#a99fd6" stroke-width="13"/>
+          <use href="#frmD" xlink:href="#frmD" stroke="#f4f2ff" stroke-width="7" transform="translate(0,-2)"/>
+          <path d="M70,-262 L175,-250 L170,-117" stroke="#0a0812" stroke-width="10"/>
+          <path d="M70,-262 L175,-250 L170,-117" stroke="#f4f2ff" stroke-width="4"/>
+          <path d="M-128,-292 L-150,-318 L-196,-318 C-226,-318 -228,-272 -198,-270" stroke="#0a0812" stroke-width="18"/>
+          <path d="M-128,-292 L-150,-318 L-196,-318 C-226,-318 -228,-272 -198,-270" stroke="#f4f2ff" stroke-width="9"/>
+          <path d="M70,-270 L78,-284" stroke="#0a0812" stroke-width="12"/>
+        </g>
+        <circle cx="10" cy="-110" r="24" fill="#2a2650" stroke="#0a0812" stroke-width="5"/>
+        <path d="M10,-110 L35,-72" stroke="#0a0812" stroke-width="9" stroke-linecap="round"/>
+        <polygon points="40,-288 122,-296 118,-280 52,-274" fill="#1a1630" stroke="#0a0812" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="175" y="-262" width="30" height="18" fill="#7a0010" stroke="#0a0812" stroke-width="5"/>
+        <g class="an tl">
+          <circle cx="190" cy="-253" r="42" fill="#ff2040"/>
+          <circle cx="190" cy="-253" r="24" fill="#ff8090"/>
+          <rect x="175" y="-262" width="30" height="18" fill="#ff2040" stroke="#0a0812" stroke-width="5"/>
+          <circle cx="190" cy="-253" r="7" fill="#ffffff"/>
+        </g>
+      </g>
+      <g id="pelicano">
+        <path d="M45,-300 L-15,-205 L30,-82" fill="none" stroke="#0a0812" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M45,-300 L-15,-205 L30,-82" fill="none" stroke="#ff8a1c" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+        <polygon points="5,-92 72,-86 66,-62 -2,-70" fill="#ff8a1c" stroke="#0a0812" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="110,-322 182,-352 156,-322 190,-312 112,-298" fill="#f7f6ff" stroke="#0a0812" stroke-width="6" stroke-linejoin="round"/>
+        <g class="an brt">
+          <polygon class="an flC" points="112,-336 196,-372 176,-345 214,-335 122,-302" fill="#c40d26" stroke="#0a0812" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M125,-300 C130,-360 60,-400 -30,-405 C-95,-408 -125,-385 -120,-355 C-100,-330 -40,-320 20,-305 C60,-295 100,-285 125,-300 Z" fill="#e3102a"/>
+          <path d="M125,-300 C100,-285 60,-295 20,-305 C-40,-320 -100,-330 -120,-355 C-95,-345 -40,-345 20,-335 C70,-325 110,-318 125,-300 Z" fill="#8e0616"/>
+          <path d="M70,-385 C20,-402 -30,-404 -70,-400 C-30,-392 20,-388 70,-378 Z" fill="#ff6070"/>
+          <path d="M20,-370 C40,-350 70,-345 95,-350" fill="none" stroke="#0a0812" stroke-width="5" stroke-linecap="round"/>
+          <path d="M125,-300 C130,-360 60,-400 -30,-405 C-95,-408 -125,-385 -120,-355 C-100,-330 -40,-320 20,-305 C60,-295 100,-285 125,-300 Z" fill="none" stroke="#0a0812" stroke-width="8"/>
+          <path d="M-46,-396 C-110,-382 -160,-352 -186,-326 L-170,-306 C-138,-332 -90,-352 -36,-362 Z" fill="#e3102a" stroke="#0a0812" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M-170,-306 C-138,-332 -90,-352 -36,-362 L-40,-375 C-95,-362 -140,-340 -176,-314 Z" fill="#8e0616"/>
+          <polygon points="-206,-332 -182,-340 -170,-316 -190,-302 -210,-314" fill="#f7f6ff" stroke="#0a0812" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M-60,-392 C-90,-412 -110,-418 -130,-416" fill="none" stroke="#0a0812" stroke-width="50" stroke-linecap="round"/>
+          <path d="M-60,-392 C-90,-412 -110,-418 -130,-416" fill="none" stroke="#f7f6ff" stroke-width="36" stroke-linecap="round"/>
+          <circle cx="-142" cy="-416" r="40" fill="#f7f6ff" stroke="#0a0812" stroke-width="7"/>
+          <path d="M-108,-398 C-122,-380 -158,-378 -178,-396 C-152,-388 -128,-390 -112,-404 Z" fill="#c2b9e6"/>
+          <path d="M-168,-436 C-260,-428 -350,-412 -425,-398 C-434,-392 -430,-384 -418,-386 L-176,-404 Z" fill="#ff8a1c" stroke="#0a0812" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M-182,-430 C-260,-424 -340,-410 -410,-398" fill="none" stroke="#ffd25a" stroke-width="4"/>
+          <path d="M-176,-404 L-418,-386 C-350,-372 -262,-352 -204,-362 C-182,-366 -172,-382 -176,-404 Z" fill="#f7a35a" stroke="#0a0812" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M-200,-370 C-260,-362 -330,-372 -390,-384 C-330,-364 -262,-356 -210,-364 Z" fill="#d9773a"/>
+          <circle cx="-158" cy="-422" r="12" fill="#e4102a" stroke="#0a0812" stroke-width="4"/>
+          <circle cx="-161" cy="-422" r="5" fill="#0a0812"/>
+          <circle cx="-163" cy="-426" r="3" fill="#ffffff"/>
+          <path d="M-110,-450 C-125,-468 -170,-466 -188,-440 L-176,-438 L-182,-418 L-166,-434 L-162,-412 L-152,-432 L-142,-414 L-138,-438 L-124,-420 L-122,-444 Z" fill="#0b0a14" stroke="#0a0812" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="-112,-452 -200,-446 -206,-398 -116,-392" fill="#ff1f3d" opacity="0.5"/>
+          <polygon points="-130,-450 -142,-450 -150,-395 -138,-395" fill="#ffffff"/>
+          <polygon points="-112,-452 -200,-446 -206,-398 -116,-392" fill="none" stroke="#0a0812" stroke-width="6" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g id="farol">
+        <polygon points="-222,-310 -640,-430 -640,-150 -222,-274" fill="#dbe6ff" opacity="0.3"/>
+        <polygon transform="translate(-222,-292) scale(1.6,0.9)" points="110,0 25.9,10.7 77.8,77.8 10.7,25.9 0,110 -10.7,25.9 -77.8,77.8 -25.9,10.7 -110,0 -25.9,-10.7 -77.8,-77.8 -10.7,-25.9 0,-110 10.7,-25.9 77.8,-77.8 25.9,-10.7" fill="#ffffff" stroke="#0a0812" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="-222" cy="-292" r="34" fill="#fff7c4" stroke="#0a0812" stroke-width="5"/>
+        <circle cx="-222" cy="-292" r="18" fill="#ffffff"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="faiscas">
+    <g class="an fol">
+      <g class="an spA" stroke="#0a0a10" stroke-width="5" stroke-linejoin="round">
+        <polygon points="0,-5 250,30 0,7" fill="#c6ff1f"/>
+        <polygon points="0,-6 210,-70 4,5" fill="#c6ff1f"/>
+        <polygon points="-3,0 160,150 6,-2" fill="#c6ff1f"/>
+        <polygon points="0,-4 300,90 -2,6" fill="#c6ff1f"/>
+        <polygon points="-4,-2 60,-150 4,0" fill="#c6ff1f"/>
+        <circle cx="180" cy="10" r="7" fill="#e6ff7a"/><circle cx="120" cy="-60" r="6" fill="#c6ff1f"/><circle cx="230" cy="120" r="6" fill="#c6ff1f"/><circle cx="90" cy="90" r="5" fill="#e6ff7a"/>
+        <circle cx="0" cy="0" r="26" fill="#d8ff4a"/>
+        <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="none"/>
+      </g>
+      <g class="an spB" stroke="#0a0a10" stroke-width="5" stroke-linejoin="round">
+        <polygon points="0,-5 270,-10 0,6" fill="#b4f000"/>
+        <polygon points="-2,-4 190,100 4,6" fill="#c6ff1f"/>
+        <polygon points="0,-6 140,-120 6,2" fill="#b4f000"/>
+        <polygon points="-5,0 -140,60 2,6" fill="#c6ff1f"/>
+        <polygon points="0,-3 230,170 -3,4" fill="#b4f000"/>
+        <circle cx="150" cy="40" r="6" fill="#e6ff7a"/><circle cx="260" cy="60" r="5" fill="#c6ff1f"/><circle cx="70" cy="-100" r="6" fill="#e6ff7a"/><circle cx="-90" cy="30" r="5" fill="#c6ff1f"/>
+      </g>
+      <polygon class="an db1" points="-12,-8 10,-12 14,6 -4,12 -14,4" fill="#3d3a6e" stroke="#0a0812" stroke-width="4"/>
+      <polygon class="an db2" points="-9,-6 8,-9 11,5 -3,9" fill="#6a66a8" stroke="#0a0812" stroke-width="4"/>
+      <polygon class="an db3" points="-14,-6 6,-12 16,2 2,12 -12,8" fill="#2c2a58" stroke="#0a0812" stroke-width="4"/>
+      <polygon class="an db4" points="-8,-8 9,-6 7,8 -7,7" fill="#4f4b8c" stroke="#0a0812" stroke-width="4"/>
+      <g transform="translate(20,10)">
+        <polygon class="an db2" points="-10,-10 12,-6 8,10 -10,6" fill="#3d3a6e" stroke="#0a0812" stroke-width="4"/>
+        <polygon class="an db3" points="-6,-6 7,-7 8,6 -6,6" fill="#6a66a8" stroke="#0a0812" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+</g>
+</svg>

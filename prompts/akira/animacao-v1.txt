@@ -1,0 +1,21 @@
+Gere um SVG animado de 12 segundos, em loop, que reproduz do início ao fim a sequência da derrapagem de Akira (o "slide" da moto), estrelada por um pelicano branco comum de bico longo, de casaco vermelho e viseira de capacete vermelha, sobre uma bicicleta branca comum. Estilo de animação japonesa dos anos 80: sombreamento plano de cel, duas ou três tonalidades por superfície, contorno preto grosso, sem gradiente suave e sem desfoque fotográfico. Noite: azul-escuro e roxo no asfalto e no céu, vermelho saturado no casaco, branco na fumaça e no farol, verde-limão nas faíscas.
+
+Formato: viewBox="0 0 1920 1080", sem texto, sem molduras, sem marca d'água. Toda a animação usa CSS @keyframes dentro de um único <style> no SVG, com animation-duration de 12s, animation-iteration-count infinite e a mesma origem de tempo para todos os elementos, de modo que um único relógio de 12 s controla tudo. Sem <animate>, sem <animateTransform>, sem <script>. Em todo elemento animado com transform, declare transform-box e transform-origin. Use animation-timing-function ease-in-out ou cubic-bezier para movimentos de corpo e linear só para rotação de roda. Os cortes entre cenas são secos, sem fade: troque a visibilidade com opacity 0/1 nos keyframes.
+
+Linha do tempo (a ordem e os tempos são parte do pedido):
+
+Cena A, 0,0 s a 1,5 s: close extremo do rosto do pelicano de perfil, preenchendo o quadro. É um rosto de ave, nunca de humano: bico longo laranja entrando pela direita, olho vermelho grande com brilho branco, penas pretas caindo sobre a testa como franja, viseira vermelha transparente cortando a frente do rosto com reflexo branco. Fundo quase preto. Movimento: câmera empurrando devagar (escala de 1,0 a 1,12), o brilho da viseira correndo da esquerda para a direita, uma piscada rápida do olho perto do fim.
+
+Cena B, 1,5 s a 3,0 s: plano médio por trás e de cima. O pelicano vira a cabeça para trás e olha para a câmera por cima do ombro: o bico aparece de perfil sobre o ombro e o olho olha direto para a lente. Casaco vermelho inflado pelo vento, bicicleta embaixo, asfalto escuro e luzes azuis desfocadas da cidade ao fundo, brilho branco na viseira. Movimento: o casaco ondula, as luzes passam para os lados, a cabeça termina de virar até 2,2 s e fica parada.
+
+Cena C, 3,0 s a 12,0 s, uma única tomada contínua sem cortes, com a câmera rente ao asfalto, olhando para uma avenida que se afasta e afunila até prédios iluminados no alto do quadro, com a faixa branca da pista convergindo ao centro. O pelicano e a bicicleta NÃO estão em cena no começo da tomada. A bicicleta entra pela borda de baixo do quadro, grande e em primeiro plano, e desliza na diagonal para o centro, diminuindo de tamanho (escala de cerca de 1,4 para 0,9) conforme se afasta da câmera, atravessada e inclinada uns 40 graus, com o pelicano deitado sobre o guidão, o farol dianteiro estourado em branco e as rodas travadas. O deslize dura de 3,3 s a 6,0 s, com desaceleração forte no fim (ease-out). Depois a bicicleta se endireita e fica parada no centro, de lado, com o pelicano sentado e imóvel, de 7,0 s a 12,0 s. Respiração sutil do pelicano é permitida; a bicicleta não anda mais.
+
+Efeitos da tomada C, todos ligados ao tempo do deslize:
+- Fumaça branca de cel: de 3,3 s a 6,0 s, três plumas saem do pneu traseiro, sobem e se alargam atrás da bicicleta, acompanhando-a; depois de 6,0 s a fumaça se espalha em nuvens baixas e translúcidas de borda irregular, que flutuam e vão sumindo até 12 s. Nunca desenhe a fumaça como faixas retas que pareçam faixas de pista.
+- Rastro de derrapagem: um risco branco no asfalto que cresce atrás do pneu, da borda de baixo até o ponto onde a bicicleta para, e fica no chão.
+- Faíscas verde-limão no ponto de contato do pneu com o chão, intensas de 3,3 s a 6,0 s, rareando até 7,0 s, e detritos e pedaços de asfalto voando e caindo no mesmo intervalo.
+- Lanterna traseira vermelha brilhando durante o deslize e apagando ao parar.
+
+Organize o SVG em grupos com ids: cena-a, cena-b, cena-c (que contém fundo, sujeito, fumaca, rastro, faiscas). O grupo sujeito contém só o pelicano e a bicicleta e é o que se move com transform. O fundo da cena C fica parado, só com as luzes da cidade piscando de leve.
+
+Responda apenas com o código SVG.

@@ -6,7 +6,7 @@ Comparativo de SVG animado, com o mesmo pedido e a mesma animação em código p
 | --- | --- | --- | --- |
 | Claude Opus 5.5 | Command Code | `akira-slide-opus55.mp4` | US$ 0,54 |
 | MiniMax M4 | OpenCode Go | `akira-slide-minimax-m4.mp4` | US$ 0 (plano; US$ 0,67 de lista) |
-| — | — | `akira-comparativo.mp4` (os dois empilhados, com rótulo) | — |
+| — | — | `akira-comparativo.mp4` (os dois empilhados; legenda só com o nome do modelo) | — |
 
 Formato: 10 s, 1920x1080 (o comparativo, 1920x2160), 30 fps.
 

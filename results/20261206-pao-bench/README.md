@@ -5,3 +5,6 @@ Rodadas do Space [pao-de-acucar-bench](https://huggingface.co/spaces/fellipesoar
 Uma pasta por modelo, com o SVG, o MP4 renderizado e a tira de quadros:
 
 - `amazon-ergo/`: Amazon Ergo.
+- `gemini-4-neon/`: Gemini 4 Neon.
+
+`comparativo-ergo-gemini.mp4` empilha os dois, 1920x2160, 12 s, com só o nome de cada modelo no canto: Amazon Ergo em cima, Gemini 4 Neon embaixo.

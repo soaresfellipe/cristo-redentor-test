@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+  /* relógio único de 12s */
+  .a{animation-duration:12s;animation-iteration-count:infinite}
+  .sA{animation:visA 12s infinite}
+  .sB{animation:visB 12s infinite}
+  .sC{animation:visC 12s infinite}
+  @keyframes visA{0%,12.49%{opacity:1}12.5%,100%{opacity:0}}
+  @keyframes visB{0%,12.49%{opacity:0}12.5%,24.99%{opacity:1}25%,100%{opacity:0}}
+  @keyframes visC{0%,24.99%{opacity:0}25%,100%{opacity:1}}
+
+  /* CENA A */
+  .pushA{animation:pushA 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes pushA{0%{transform:scale(1)}12.5%,100%{transform:scale(1.12)}}
+  .glintA{animation:glintA 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes glintA{0%{transform:translateX(-560px)}12.5%,100%{transform:translateX(560px)}}
+  .eyeA{animation:blinkA 12s infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes blinkA{0%,10.4%,11.8%,100%{transform:scaleY(1)}11.1%{transform:scaleY(0.08)}}
+
+  /* CENA B */
+  .headB{animation:turnB 12s ease-in-out infinite;transform-box:fill-box;transform-origin:30% 80%}
+  @keyframes turnB{0%{transform:rotate(-32deg)}18.33%,100%{transform:rotate(0deg)}}
+  .coatB{animation:flutterB 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes flutterB{0%,12.5%,24.99%,100%{transform:scale(1,1)}15%{transform:scale(1.03,0.97)}18%{transform:scale(0.99,1.02)}21%{transform:scale(1.03,0.98)}24%{transform:scale(1,1.01)}}
+  .lightsB{animation:lightsB 12s linear infinite}
+  @keyframes lightsB{0%,12.49%{transform:translateX(600px)}25%,100%{transform:translateX(-600px)}}
+  .spokesB{animation:spinB 12s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes spinB{0%{transform:rotate(0deg)}100%{transform:rotate(3600deg)}}
+
+  /* CENA C — sujeito */
+  .sujeito{animation:moveS 12s infinite;transform-origin:0px 0px}
+  @keyframes moveS{0%,27.5%{transform:translate(960px,1500px) scale(1.4);animation-timing-function:cubic-bezier(0.15,0.72,0.22,1)}50%,100%{transform:translate(960px,640px) scale(0.9)}}
+  .tilt{animation:tiltS 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes tiltS{0%,50%{transform:rotate(-37deg)}58.33%,100%{transform:rotate(0deg)}}
+  .roda{animation:squashW 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes squashW{0%,50%{transform:scaleY(0.6)}58.33%,100%{transform:scaleY(1)}}
+  .respira{animation:breathe 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes breathe{0%,58.33%,100%{transform:scale(1,1)}66%{transform:scale(1.01,1.03)}75%{transform:scale(1,1)}84%{transform:scale(1.01,1.03)}92%{transform:scale(1,1)}}
+  .lanterna{animation:tailOn 12s infinite}
+  @keyframes tailOn{0%,27.49%{opacity:0.15}27.5%,50%{opacity:1}58.33%,100%{opacity:0.15}}
+
+  /* rastro */
+  .rastro{animation:skidGrow 12s infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes skidGrow{0%,27.5%{transform:scaleY(0)}50%,100%{transform:scaleY(1)}}
+
+  /* fumaça */
+  .pluma{transform-box:fill-box;transform-origin:50% 100%}
+  .pA{animation:plA 12s ease-in-out infinite}
+  .pB{animation:plB 12s ease-in-out infinite}
+  .pC{animation:plC 12s ease-in-out infinite}
+  @keyframes plA{0%,27.5%{opacity:0;transform:scale(0)}32%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1) translateY(0)}62%{transform:scale(1.05,1.15) translateY(-40px) rotate(-3deg)}75%{opacity:1;transform:scale(1.1,1.25) translateY(-80px) rotate(3deg)}88%{opacity:0.6;transform:scale(1.18,1.3) translateY(-120px) rotate(-3deg)}100%{opacity:0;transform:scale(1.2,1.3) translateY(-150px) rotate(2deg)}}
+  @keyframes plB{0%,33%{opacity:0;transform:scale(0)}38%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1) translateY(0)}62%{transform:scale(1.05,1.15) translateY(-45px) rotate(3deg)}75%{opacity:1;transform:scale(1.1,1.25) translateY(-85px) rotate(-3deg)}88%{opacity:0.6;transform:scale(1.18,1.3) translateY(-125px) rotate(3deg)}100%{opacity:0;transform:scale(1.2,1.3) translateY(-155px) rotate(-2deg)}}
+  @keyframes plC{0%,41%{opacity:0;transform:scale(0)}46%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1) translateY(0)}62%{transform:scale(1.05,1.15) translateY(-50px) rotate(-3deg)}75%{opacity:1;transform:scale(1.1,1.25) translateY(-90px) rotate(2deg)}88%{opacity:0.6;transform:scale(1.18,1.3) translateY(-130px) rotate(-2deg)}100%{opacity:0;transform:scale(1.2,1.3) translateY(-160px) rotate(3deg)}}
+
+  /* faíscas */
+  .faisca{animation:flick 12s infinite}
+  @keyframes flick{0%,27.49%{opacity:0}27.5%{opacity:1}30%{opacity:0.35}33%{opacity:1}36%{opacity:0.5}40%{opacity:1}44%{opacity:0.55}48%{opacity:1}52%{opacity:0.5}55%{opacity:0.7}58.33%,100%{opacity:0}}
+  .f1{animation:f1 12s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes f1{0%,27.5%{transform:translate(0,0);opacity:0}28.2%{opacity:1}32%{transform:translate(-90px,25px);opacity:0}36%{transform:translate(0,0);opacity:0}36.6%{opacity:1}40%{transform:translate(-110px,10px);opacity:0}44%{transform:translate(0,0);opacity:0}44.6%{opacity:1}48%{transform:translate(-85px,40px);opacity:0}100%{opacity:0}}
+  .f2{animation:f2 12s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes f2{0%,28%{transform:translate(0,0);opacity:0}28.7%{opacity:1}33%{transform:translate(-60px,-60px);opacity:0}37%{transform:translate(0,0);opacity:0}37.7%{opacity:1}42%{transform:translate(-75px,-45px);opacity:0}46%{transform:translate(0,0);opacity:0}46.6%{opacity:1}50%{transform:translate(-55px,-55px);opacity:0}100%{opacity:0}}
+  .f3{animation:f3 12s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes f3{0%,29%{transform:translate(0,0);opacity:0}29.7%{opacity:1}34%{transform:translate(-130px,-15px);opacity:0}39%{transform:translate(0,0);opacity:0}39.6%{opacity:1}44%{transform:translate(-140px,5px);opacity:0}48%{transform:translate(0,0);opacity:0}48.6%{opacity:1}53%{transform:translate(-120px,-20px);opacity:0}100%{opacity:0}}
+
+  /* detritos */
+  .d1{animation:d1 12s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes d1{0%,27.5%{transform:translate(0,0) rotate(0deg);opacity:0}28%{opacity:1}34%{transform:translate(-100px,-150px) rotate(160deg)}40%{transform:translate(-180px,20px) rotate(320deg);opacity:0}46%{transform:translate(0,0);opacity:0}46.6%{opacity:1}52%{transform:translate(-120px,-110px) rotate(180deg)}58%{transform:translate(-210px,30px) rotate(360deg);opacity:0}100%{opacity:0}}
+  .d2{animation:d2 12s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes d2{0%,30%{transform:translate(0,0) rotate(0deg);opacity:0}30.6%{opacity:1}36%{transform:translate(-70px,-190px) rotate(-140deg)}42%{transform:translate(-150px,10px) rotate(-280deg);opacity:0}49%{transform:translate(0,0);opacity:0}49.6%{opacity:1}55%{transform:translate(-90px,-130px) rotate(-160deg)}60%{transform:translate(-170px,25px) rotate(-300deg);opacity:0}100%{opacity:0}}
+
+  /* janelas piscando */
+  .winA{animation:wf 12s ease-in-out infinite}
+  @keyframes wf{0%,100%{opacity:1}40%{opacity:0.55}70%{opacity:0.9}}
+  .winB{animation:wg 12s ease-in-out infinite}
+  @keyframes wg{0%,100%{opacity:0.7}30%{opacity:1}65%{opacity:0.5}}
+</style>
+
+<!-- ================= CENA A : close do rosto ================= -->
+<g id="cena-a" class="sA">
+  <rect x="0" y="0" width="1920" height="1080" fill="#07070f"/>
+  <g class="pushA">
+    <!-- cabeça -->
+    <path d="M 260 1080 C 200 600 380 210 830 160 C 1150 130 1330 320 1350 560 C 1365 760 1290 980 1080 1080 Z" fill="#f4f1e8" stroke="#000" stroke-width="14"/>
+    <path d="M 300 1080 C 260 700 400 320 800 250 C 640 330 480 620 470 1080 Z" fill="#cfc9d8" stroke="none"/>
+    <!-- franja de penas pretas -->
+    <path d="M 420 250 C 560 150 900 120 1140 210 C 1050 230 1010 260 990 330 C 940 265 880 250 830 340 C 790 260 720 250 670 335 C 630 255 540 235 420 250 Z" fill="#101018" stroke="#000" stroke-width="10"/>
+    <!-- olho -->
+    <g class="eyeA">
+      <circle cx="1010" cy="560" r="96" fill="#fff" stroke="#000" stroke-width="12"/>
+      <circle cx="1010" cy="560" r="66" fill="#d81f1f" stroke="#000" stroke-width="8"/>
+      <circle cx="1010" cy="560" r="28" fill="#000"/>
+      <circle cx="985" cy="532" r="18" fill="#fff"/>
+    </g>
+    <!-- bico -->
+    <path d="M 1240 610 L 1920 480 L 1920 560 L 1260 690 Z" fill="#f5901e" stroke="#000" stroke-width="14"/>
+    <path d="M 1250 660 L 1920 545 L 1920 640 L 1270 750 Z" fill="#c96a0e" stroke="#000" stroke-width="10"/>
+    <circle cx="1330" cy="600" r="12" fill="#000"/>
+    <!-- viseira -->
+    <path d="M 900 300 L 1920 220 L 1920 820 L 960 900 Z" fill="#e01414" opacity="0.42" stroke="#000" stroke-width="12"/>
+    <clipPath id="clipVisorA"><path d="M 900 300 L 1920 220 L 1920 820 L 960 900 Z"/></clipPath>
+    <g clip-path="url(#clipVisorA)">
+      <rect class="glintA" x="1150" y="150" width="120" height="900" fill="#fff" opacity="0.85" transform="skewX(-14)"/>
+    </g>
+  </g>
+</g>
+
+<!-- ================= CENA B : por trás, olhando ================= -->
+<g id="cena-b" class="sB">
+  <rect x="0" y="0" width="1920" height="1080" fill="#181238"/>
+  <path d="M 0 620 L 1920 560 L 1920 1080 L 0 1080 Z" fill="#241a48"/>
+  <g class="lightsB">
+    <circle cx="300" cy="300" r="26" fill="#69d2ff"/><circle cx="300" cy="300" r="60" fill="#69d2ff" opacity="0.25"/>
+    <circle cx="760" cy="220" r="18" fill="#9fe8ff"/><circle cx="760" cy="220" r="46" fill="#9fe8ff" opacity="0.25"/>
+    <circle cx="1230" cy="330" r="22" fill="#69d2ff"/><circle cx="1230" cy="330" r="54" fill="#69d2ff" opacity="0.25"/>
+    <circle cx="1700" cy="240" r="30" fill="#bfffff"/><circle cx="1700" cy="240" r="70" fill="#bfffff" opacity="0.25"/>
+    <circle cx="1030" cy="480" r="14" fill="#8fd0ff"/><circle cx="520" cy="440" r="14" fill="#8fd0ff"/>
+    <circle cx="2200" cy="280" r="26" fill="#69d2ff"/><circle cx="2500" cy="200" r="30" fill="#9fe8ff"/>
+  </g>
+  <!-- roda traseira -->
+  <g>
+    <circle cx="960" cy="1040" r="230" fill="#0d0b1c" stroke="#000" stroke-width="16"/>
+    <circle cx="960" cy="1040" r="170" fill="none" stroke="#e8e8f0" stroke-width="10"/>
+    <g class="spokesB" stroke="#cfcfe0" stroke-width="8">
+      <line x1="960" y1="870" x2="960" y2="1210"/><line x1="790" y1="1040" x2="1130" y2="1040"/>
+      <line x1="840" y1="920" x2="1080" y2="1160"/><line x1="1080" y1="920" x2="840" y2="1160"/>
+    </g>
+  </g>
+  <!-- corpo / casaco -->
+  <g class="coatB">
+    <path d="M 560 980 C 540 700 660 560 960 540 C 1260 560 1380 700 1360 980 L 1290 1040 L 640 1040 Z" fill="#e01414" stroke="#000" stroke-width="16"/>
+    <path d="M 700 980 C 690 760 760 640 960 620 C 850 680 820 820 830 980 Z" fill="#9c0d0d" stroke="none"/>
+    <path d="M 1140 980 C 1150 780 1110 660 1000 630 C 1090 700 1120 840 1105 980 Z" fill="#ff4a4a" stroke="none"/>
+    <path d="M 960 640 L 960 1000" stroke="#000" stroke-width="10"/>
+    <circle cx="930" cy="720" r="12" fill="#000"/><circle cx="930" cy="800" r="12" fill="#000"/><circle cx="930" cy="880" r="12" fill="#000"/>
+    <!-- braço direito -->
+    <path d="M 1250 760 C 1340 800 1400 880 1420 960" fill="none" stroke="#000" stroke-width="52" stroke-linecap="round"/>
+    <path d="M 1250 760 C 1340 800 1400 880 1420 960" fill="none" stroke="#e01414" stroke-width="34" stroke-linecap="round"/>
+  </g>
+  <!-- cabeça virada sobre o ombro -->
+  <g class="headB">
+    <path d="M 1150 520 C 1140 400 1220 340 1320 350 C 1420 360 1460 440 1450 520 C 1440 590 1370 630 1290 620 C 1200 610 1155 570 1150 520 Z" fill="#f4f1e8" stroke="#000" stroke-width="14"/>
+    <path d="M 1170 430 C 1210 360 1290 340 1350 355 C 1300 380 1270 410 1260 460 C 1230 420 1200 415 1170 430 Z" fill="#101018" stroke="#000" stroke-width="8"/>
+    <!-- bico de perfil -->
+    <path d="M 1380 460 L 1720 430 L 1720 470 L 1390 520 Z" fill="#f5901e" stroke="#000" stroke-width="12"/>
+    <path d="M 1390 505 L 1690 468 L 1680 510 L 1395 545 Z" fill="#c96a0e" stroke="#000" stroke-width="8"/>
+    <!-- olho olhando para a lente -->
+    <circle cx="1290" cy="450" r="40" fill="#fff" stroke="#000" stroke-width="10"/>
+    <circle cx="1295" cy="452" r="26" fill="#d81f1f" stroke="#000" stroke-width="6"/>
+    <circle cx="1298" cy="453" r="12" fill="#000"/>
+    <circle cx="1290" cy="444" r="7" fill="#fff"/>
+    <!-- viseira -->
+    <path d="M 1240 380 L 1480 360 L 1500 520 L 1260 560 Z" fill="#e01414" opacity="0.45" stroke="#000" stroke-width="10"/>
+    <rect x="1330" y="365" width="26" height="180" fill="#fff" opacity="0.8" transform="skewX(-12)"/>
+  </g>
+</g>
+
+<!-- ================= CENA C : avenida, o slide ================= -->
+<g id="cena-c" class="sC">
+  <!-- FUNDO -->
+  <g id="fundo">
+    <rect x="0" y="0" width="1920" height="1080" fill="#141033"/>
+    <!-- prédios -->
+    <g fill="#0d0a24" stroke="#000" stroke-width="6">
+      <rect x="40" y="60" width="220" height="200"/><rect x="300" y="110" width="160" height="150"/>
+      <rect x="500" y="40" width="260" height="220"/><rect x="1180" y="50" width="240" height="210"/>
+      <rect x="1460" y="100" width="180" height="160"/><rect x="1680" y="60" width="200" height="200"/>
+      <rect x="800" y="90" width="130" height="150"/><rect x="1030" y="80" width="130" height="160"/>
+    </g>
+    <g class="winA" fill="#ffd966">
+      <rect x="70" y="90" width="24" height="30"/><rect x="120" y="90" width="24" height="30"/><rect x="70" y="150" width="24" height="30"/>
+      <rect x="540" y="80" width="26" height="32"/><rect x="600" y="80" width="26" height="32"/><rect x="660" y="140" width="26" height="32"/>
+      <rect x="1220" y="90" width="26" height="32"/><rect x="1290" y="140" width="26" height="32"/>
+      <rect x="1720" y="100" width="24" height="30"/><rect x="1780" y="160" width="24" height="30"/>
+    </g>
+    <g class="winB" fill="#7fd6ff">
+      <rect x="340" y="140" width="22" height="28"/><rect x="390" y="200" width="22" height="28"/>
+      <rect x="1500" y="130" width="22" height="28"/><rect x="820" y="110" width="20" height="26"/>
+      <rect x="1050" y="100" width="20" height="26"/><rect x="1100" y="160" width="20" height="26"/>
+    </g>
+    <!-- asfalto -->
+    <path d="M 900 240 L 1020 240 L 2380 1080 L -460 1080 Z" fill="#2a2140" stroke="#000" stroke-width="8"/>
+    <path d="M 960 240 L -460 1080 L 200 1080 Z" fill="#3a2c58" stroke="none"/>
+    <path d="M 1020 240 L 2380 1080 L 1720 1080 Z" fill="#1e1836" stroke="none"/>
+    <!-- faixa central -->
+    <path d="M 952 250 L 968 250 L 1000 1080 L 920 1080 Z" fill="#e8e8f0"/>
+    <!-- luzes azuis laterais -->
+    <g class="winB">
+      <circle cx="560" cy="420" r="12" fill="#69d2ff"/><circle cx="1360" cy="420" r="12" fill="#69d2ff"/>
+      <circle cx="360" cy="640" r="16" fill="#8fd0ff"/><circle cx="1560" cy="640" r="16" fill="#8fd0ff"/>
+      <circle cx="150" cy="900" r="20" fill="#69d2ff"/><circle cx="1770" cy="900" r="20" fill="#69d2ff"/>
+    </g>
+  </g>
+
+  <!-- RASTRO de derrapagem -->
+  <g id="rastro">
+    <g class="rastro">
+      <path d="M 936 1080 L 992 1080 L 978 655 L 946 655 Z" fill="#f0f0f5" stroke="#000" stroke-width="6"/>
+      <path d="M 944 1080 L 960 1080 L 960 700 L 950 700 Z" fill="#b9b0d6"/>
+    </g>
+  </g>
+
+  <!-- SUJEITO : pelicano + bicicleta -->
+  <g id="sujeito" class="sujeito">
+    <g class="tilt">
+      <!-- rodas -->
+      <g class="roda">
+        <circle cx="-95" cy="-58" r="58" fill="#0d0b1c" stroke="#000" stroke-width="12"/>
+        <circle cx="-95" cy="-58" r="38" fill="none" stroke="#e8e8f0" stroke-width="8"/>
+        <line x1="-95" y1="-96" x2="-95" y2="-20" stroke="#cfcfe0" stroke-width="6"/>
+        <line x1="-133" y1="-58" x2="-57" y2="-58" stroke="#cfcfe0" stroke-width="6"/>
+      </g>
+      <g class="roda">
+        <circle cx="100" cy="-58" r="58" fill="#0d0b1c" stroke="#000" stroke-width="12"/>
+        <circle cx="100" cy="-58" r="38" fill="none" stroke="#e8e8f0" stroke-width="8"/>
+        <line x1="100" y1="-96" x2="100" y2="-20" stroke="#cfcfe0" stroke-width="6"/>
+        <line x1="62" y1="-58" x2="138" y2="-58" stroke="#cfcfe0" stroke-width="6"/>
+      </g>
+      <!-- quadro da bicicleta (contorno + branco) -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M -95 -58 L -20 -140 L 100 -58 M -20 -140 L 70 -150 L 100 -58 M 70 -150 L 120 -190" stroke="#000" stroke-width="24"/>
+        <path d="M -95 -58 L -20 -140 L 100 -58 M -20 -140 L 70 -150 L 100 -58 M 70 -150 L 120 -190" stroke="#f2f2f6" stroke-width="12"/>
+        <path d="M 120 -190 L 150 -200" stroke="#000" stroke-width="22"/>
+        <path d="M 120 -190 L 150 -200" stroke="#f2f2f6" stroke-width="10"/>
+      </g>
+      <!-- farol estourado -->
+      <polygon points="150,-120 205,-150 175,-110 230,-108 178,-96 210,-60 152,-92 120,-50 132,-95 80,-100 130,-108" fill="#fff" stroke="#000" stroke-width="8"/>
+      <circle cx="152" cy="-104" r="20" fill="#fff" stroke="#000" stroke-width="8"/>
+      <!-- pelicano deitado sobre o guidão -->
+      <g class="respira">
+        <path d="M -95 -150 C -110 -210 -50 -250 30 -245 C 100 -240 140 -210 150 -175 L 130 -140 C 60 -160 -30 -135 -95 -150 Z" fill="#f4f1e8" stroke="#000" stroke-width="12"/>
+        <!-- casaco vermelho -->
+        <path d="M -100 -160 C -115 -215 -55 -255 25 -250 C 95 -245 135 -215 145 -180 L 120 -150 C 55 -170 -35 -148 -100 -160 Z" fill="#e01414" stroke="#000" stroke-width="12"/>
+        <path d="M -80 -200 C -50 -235 10 -245 60 -235 C 10 -225 -30 -200 -45 -165 L -85 -168 Z" fill="#9c0d0d" stroke="none"/>
+        <path d="M 90 -230 C 120 -215 138 -195 142 -178 L 118 -158 C 118 -190 108 -212 90 -230 Z" fill="#ff4a4a" stroke="none"/>
+        <circle cx="-10" cy="-200" r="7" fill="#000"/><circle cx="20" cy="-192" r="7" fill="#000"/><circle cx="50" cy="-184" r="7" fill="#000"/>
+        <!-- perna -->
+        <path d="M -30 -160 C -15 -130 0 -110 10 -85" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+        <path d="M -30 -160 C -15 -130 0 -110 10 -85" fill="none" stroke="#f5901e" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <!-- cabeça -->
+      <circle cx="125" cy="-215" r="40" fill="#f4f1e8" stroke="#000" stroke-width="12"/>
+      <path d="M 100 -245 C 115 -262 145 -262 160 -248 C 143 -244 133 -236 128 -224 C 120 -238 110 -242 100 -245 Z" fill="#101018" stroke="#000" stroke-width="6"/>
+      <circle cx="132" cy="-212" r="13" fill="#fff" stroke="#000" stroke-width="5"/>
+      <circle cx="134" cy="-212" r="7" fill="#d81f1f"/><circle cx="135" cy="-212" r="3" fill="#000"/>
+      <path d="M 112 -232 L 158 -240 L 160 -196 L 118 -190 Z" fill="#e01414" opacity="0.5" stroke="#000" stroke-width="6"/>
+      <rect x="128" y="-238" width="8" height="44" fill="#fff" opacity="0.85" transform="skewX(-10)"/>
+      <!-- bico -->
+      <path d="M 155 -218 L 330 -185 L 330 -170 L 158 -200 Z" fill="#f5901e" stroke="#000" stroke-width="10"/>
+      <path d="M 158 -200 L 315 -176 L 305 -162 L 156 -190 Z" fill="#c96a0e" stroke="#000" stroke-width="6"/>
+      <!-- lanterna traseira -->
+      <circle class="lanterna" cx="-135" cy="-100" r="12" fill="#ff2020" stroke="#000" stroke-width="6"/>
+    </g>
+
+    <!-- FAÍSCAS (verde-limão) -->
+    <g id="faiscas">
+      <g class="faisca" fill="#c8ff00" stroke="#000" stroke-width="4">
+        <polygon points="-95,-8 -130,-30 -108,-6"/>
+        <polygon points="-95,-4 -140,-5 -110,6"/>
+        <polygon points="-90,-12 -105,-45 -82,-14"/>
+        <polygon points="-100,-2 -150,15 -112,4"/>
+      </g>
+      <polygon class="f1" points="-95,-10 -120,-16 -105,0" fill="#c8ff00" stroke="#000" stroke-width="3"/>
+      <polygon class="f2" points="-95,-10 -115,-30 -92,-18" fill="#e4ff66" stroke="#000" stroke-width="3"/>
+      <polygon class="f3" points="-95,-8 -125,-2 -100,4" fill="#c8ff00" stroke="#000" stroke-width="3"/>
+      <!-- detritos de asfalto -->
+      <polygon class="d1" points="-100,-14 -84,-8 -96,2 -112,-2" fill="#3a2c58" stroke="#000" stroke-width="4"/>
+      <polygon class="d2" points="-95,-20 -80,-16 -88,-6" fill="#2a2140" stroke="#000" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- FUMAÇA -->
+  <g id="fumaca">
+    <g transform="translate(770,1010)">
+      <g class="pluma pA">
+        <g stroke="#000" stroke-width="10" fill="#ffffff">
+          <circle cx="0" cy="-40" r="52"/><circle cx="55" cy="-90" r="60"/><circle cx="-55" cy="-110" r="55"/>
+          <circle cx="10" cy="-170" r="65"/><circle cx="-30" cy="-230" r="48"/>
+        </g>
+        <g fill="#c9b6e4" stroke="none">
+          <path d="M -20 -40 A 52 52 0 0 0 40 -70 L 30 -50 Z"/>
+          <path d="M 35 -90 A 60 60 0 0 0 95 -110 L 80 -88 Z"/>
+          <path d="M -10 -170 A 65 65 0 0 0 55 -195 L 45 -172 Z"/>
+          <circle cx="-30" cy="-230" r="30" fill="#b09fd4"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(710,830)">
+      <g class="pluma pB">
+        <g stroke="#000" stroke-width="10" fill="#ffffff">
+          <circle cx="0" cy="-40" r="55"/><circle cx="60" cy="-95" r="58"/><circle cx="-55" cy="-115" r="52"/>
+          <circle cx="15" cy="-180" r="62"/><circle cx="-20" cy="-245" r="46"/>
+        </g>
+        <g fill="#c9b6e4" stroke="none">
+          <path d="M -22 -40 A 55 55 0 0 0 42 -72 L 32 -50 Z"/>
+          <path d="M 40 -95 A 58 58 0 0 0 98 -118 L 84 -92 Z"/>
+          <path d="M -8 -180 A 62 62 0 0 0 58 -205 L 48 -182 Z"/>
+          <circle cx="-20" cy="-245" r="28" fill="#b09fd4"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(755,655)">
+      <g class="pluma pC">
+        <g stroke="#000" stroke-width="10" fill="#ffffff">
+          <circle cx="0" cy="-38" r="50"/><circle cx="52" cy="-88" r="56"/><circle cx="-50" cy="-105" r="50"/>
+          <circle cx="12" cy="-165" r="60"/><circle cx="-18" cy="-225" r="44"/>
+        </g>
+        <g fill="#c9b6e4" stroke="none">
+          <path d="M -20 -38 A 50 50 0 0 0 38 -66 L 28 -46 Z"/>
+          <path d="M 34 -88 A 56 56 0 0 0 90 -110 L 78 -86 Z"/>
+          <path d="M -8 -165 A 60 60 0 0 0 54 -190 L 44 -167 Z"/>
+          <circle cx="-18" cy="-225" r="27" fill="#b09fd4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</g>
+</svg>

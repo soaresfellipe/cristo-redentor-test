@@ -93,6 +93,10 @@ results/<run_id>/
 
 Nenhuma resposta de modelo se perde: mesmo quando o SVG e invalido (ou o render falha), a tentativa fica marcada como `erro` com o motivo em `metadata.json`, e o texto e o payload brutos da API sao guardados no proprio metadata e em `resposta_texto.txt` / `resposta_bruta.json`. O bloco `<svg>` rejeitado e salvo como `result.invalid.svg`; o PNG so e gerado quando o SVG sanitizado e valido e renderiza.
 
+## Bench do Pão de Açúcar (bondinho)
+
+Corrida separada, no Space [pao-de-acucar-bench](https://huggingface.co/spaces/fellipesoares/pao-de-acucar-bench): o mesmo prompt (`prompts/pao-de-acucar.txt`) para cada modelo do OpenRouter, com o resultado sendo um SVG animado de 12 s do bondinho cruzando o vão entre o Morro da Urca e o Pão de Açúcar. Roda inteiro no navegador, com o raciocínio sempre no nível máximo que cada modelo declara, e não grava nada no servidor. As animações renderizadas ficam em `results/20261206-pao-bench/<modelo>/`, cada uma com o SVG, o MP4 em 1920x1080 e a tira de quadros.
+
 ## Video lado a lado
 
 Por padrao (`--video-layout side-by-side`) o MP4 1920x1080 e montado assim:

@@ -1,0 +1,28 @@
+Gere um SVG animado de 12 segundos, em loop, que reproduz do início ao fim a travessia do bondinho do Pão de Açúcar, no Rio de Janeiro, como uma cena de animação japonesa dos anos 80: sombreamento plano de cel, duas ou três tonalidades por superfície, contorno preto grosso, sem gradiente suave e sem desfoque fotográfico. Noite clara de lua cheia: azul-escuro e roxo no céu e no mar, pedra do Pão de Açúcar em cinza-azulado com facetas de luz, luz âmbar quente nas janelas do bondinho e nos prédios, branco na espuma e na lua, verde-limão só nas luzes do morro.
+
+Formato: viewBox="0 0 1920 1080", sem texto, sem molduras, sem marca d'água. Toda a animação usa CSS @keyframes dentro de um único <style> no SVG, com animation-duration de 12s, animation-iteration-count infinite e a mesma origem de tempo para todos os elementos, de modo que um único relógio de 12 s controla tudo. Sem <animate>, sem <animateTransform>, sem <script>. Em todo elemento animado com transform, declare transform-box e transform-origin. Use animation-timing-function ease-in-out ou cubic-bezier para os movimentos do bondinho e dos cabos e linear só para rotação de roda ou de hélice. Os cortes entre cenas são secos, sem fade: troque a visibilidade com opacity 0/1 nos keyframes.
+
+Cenário (vale para as três cenas): o Pão de Açúcar é um domo de granito liso e arredondado, alto, à direita do quadro, com a face voltada para a baía e a estação no alto coroada por um pequeno telhado e antenas; à esquerda e abaixo, o Morro da Urca, mais baixo e coberto de mata escura, com a estação de embarque na base. Entre os dois, o vão do cabo. Embaixo, a baía de Guanabara com a cidade do Rio (Botafogo, Flamengo, aterro) em luzes âmbar e brancas, o mar com reflexos verticais da lua e das luzes, e o Cristo Redentor pequeno no alto do Corcovado, ao fundo, à esquerda. Lua cheia alta no céu, algumas estrelas, duas gaivotas.
+
+Cena A, 0,0 s a 1,5 s: close extremo do ponto de engate do bondinho no cabo, dentro do vão, à noite. Detalhe grande: a roda de aço e o braço que corre sobre o cabo, parafusos, o cabo entrando pela esquerda do quadro e saindo pela direita, uma faísca branca no contato, o casco do bondinho cortando o canto inferior do quadro. Fundo quase preto, só o brilho frio do metal. Movimento: a câmera empurra devagar (escala de 1,0 a 1,12), o cabo desliza para a esquerda, a faísca pisca duas vezes perto do fim.
+
+Cena B, 1,5 s a 3,0 s: plano médio da estação da Urca, vista de fora e de baixo. O bondinho, prateado com faixa vermelha e janelas acesas, sai do píer e se afasta na diagonal para cima e para a direita; embaixo dele, a água escura com o reflexo do bondinho balançando. Movimento: o bondinho se afasta e diminui, o reflexo ondula e se desfaz, a luz da estação varre o casco.
+
+Cena C, 3,0 s a 12,0 s, uma única tomada contínua sem cortes: câmera no vão do cabo, um pouco abaixo da linha, olhando na direção do Pão de Açúcar, que ocupa a metade direita do quadro; o Morro da Urca fica pequeno atrás, à esquerda, e a baía e a cidade se abrem embaixo. O bondinho entra pela esquerda do quadro, pequeno, e atravessa o vão na diagonal para cima e para a direita, crescendo até passar perto da câmera por volta de 8,0 s e seguir até a estação do Pão de Açúcar, onde para entre 10,0 s e 12,0 s.
+
+Trajetória do bondinho nesta tomada (coordenadas no viewBox 1920x1080): centro em torno de (240, 330) em 3,0 s, (700, 430) em 6,0 s, (1180, 500) em 8,5 s e (1500, 470) em 10,0 s, onde fica até 12,0 s. A escala cresce de 0,55 a 3,0 entre 3,0 s e 8,0 s, e volta a 1,2 quando ele se afasta para a estação, entre 8,5 s e 10,0 s. A velocidade é constante no meio e desacelera no fim (ease-out).
+
+Física do bondinho: ele pende do cabo, sempre abaixo da linha do cabo; o cabo acompanha a posição do carro e afunda levemente sob ele. A cabine balança de 2 a 3 graus em torno do ponto de engate, com um ciclo lento, e para de balançar quando o bondinho para. O cabo nunca sai do quadro: ele entra pela esquerda e continua até a estação à direita.
+
+Detalhes do bondinho: casco prateado com faixa vermelha, teto curvo, quatro janelas grandes com luz âmbar por dentro e silhuetas escuras de passageiros, farol branco na frente, lanternas vermelhas atrás. Nada de rodas: ele corre pendurado no cabo.
+
+Efeitos da cena C, todos ligados ao tempo da travessia:
+- O cabo vibra de leve quando o bondinho se aproxima, entre 6,0 s e 9,0 s, com um tremor curto no ponto de engate.
+- Duas gaivotas cruzam o quadro na frente da pedra, uma em 4,5 s e outra em 9,5 s, em silhueta escura, sem detalhe.
+- A maré embaixo: linhas claras de espuma se movendo devagar, na base do morro, sem parar durante toda a cena.
+- As luzes da cidade piscam em tempos diferentes, e o reflexo delas na água treme com o mar.
+- A lua e o Cristo Redentor ficam parados; só o Cristo tem uma luz branca fraca piscando.
+
+Organize o SVG em grupos com ids: cena-a, cena-b, cena-c (que contém fundo, mar, morros, cabo, bondinho). O grupo bondinho contém só o carro pendurado e é o que se move com transform; o cabo é animado num grupo separado; o fundo (céu, lua, cidade, pedra) fica parado, só com as luzes piscando.
+
+Responda apenas com o código SVG.

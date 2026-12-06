@@ -1,0 +1,7 @@
+# Bench do Pão de Açúcar: animações do bondinho
+
+Rodadas do Space [pao-de-acucar-bench](https://huggingface.co/spaces/fellipesoares/pao-de-acucar-bench): o mesmo prompt (`prompts/pao-de-acucar.txt`) para cada modelo do OpenRouter, que devolve um SVG animado de 12 s do bondinho cruzando o vão entre o Morro da Urca e o Pão de Açúcar.
+
+Uma pasta por modelo, com o SVG, o MP4 renderizado e a tira de quadros:
+
+- `amazon-ergo/`: Amazon Ergo.

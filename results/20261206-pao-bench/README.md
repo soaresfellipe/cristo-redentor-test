@@ -7,6 +7,7 @@ Uma pasta por modelo, com o SVG, o MP4 renderizado, a tira de 8 quadros e o cont
 - `amazon-ergo/`: Amazon Ergo.
 - `gemini-4-neon/`: Gemini 4 Neon.
 - `subq-savant-1-4-free/`: SubQ Savant 1.4 Free (1,6 milhão de tokens, 11 min).
+- `opus-5-5-max/`: Opus 5.5 com raciocínio no máximo (US$ 11,35, 1 h 8 min).
 
 Comparativos empilhados, 1920x2160, 12 s, com só o nome de cada modelo no canto:
 

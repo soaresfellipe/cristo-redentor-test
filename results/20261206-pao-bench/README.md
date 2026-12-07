@@ -8,4 +8,7 @@ Uma pasta por modelo, com o SVG, o MP4 renderizado, a tira de 8 quadros e o cont
 - `gemini-4-neon/`: Gemini 4 Neon.
 - `subq-savant-1-4-free/`: SubQ Savant 1.4 Free (1,6 milhão de tokens, 11 min).
 
-`comparativo-ergo-gemini.mp4` empilha dois deles, 1920x2160, 12 s, com só o nome de cada modelo no canto: Amazon Ergo em cima, Gemini 4 Neon embaixo.
+Comparativos empilhados, 1920x2160, 12 s, com só o nome de cada modelo no canto:
+
+- `comparativo-ergo-gemini.mp4`: Amazon Ergo em cima, Gemini 4 Neon embaixo.
+- `comparativo-gemini-subq.mp4`: Gemini 4 Neon em cima, SubQ Savant 1.4 Free embaixo.
